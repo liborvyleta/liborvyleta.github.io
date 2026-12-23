@@ -137,20 +137,23 @@
   <p class="kind">Master's thesis</p>
   <h2 id="c-h">A car that learns to drive itself.</h2>
   <p class="big">A neural network learns to drive in the CARLA simulator by copying an expert driver. A second network watches for cars, people, traffic lights and signs. When the first one doesn't react, a safety layer slows the car down or stops it.</p>
-  <figure class="wide"><img src="../images/thesis-stop.webp" width="1920" height="780" alt="View from the car: it has spotted a stop sign and is stopping, and a map shows the planned left turn"></figure>
-  <div class="two">
-    <figure><img src="../images/thesis-red-light.webp" width="1212" height="624" loading="lazy" alt="The car waiting at a red light, with the traffic lights and another car marked"></figure>
-    <figure><img src="../images/thesis-person.webp" width="1212" height="624" loading="lazy" alt="The car braking for a person crossing the road"></figure>
+  <div class="seg-ctl" id="moments" role="group" aria-label="Moments on the road">
+    <button aria-pressed="true">Stop sign</button><button aria-pressed="false">Red light</button><button aria-pressed="false">Person on the road</button>
   </div>
-  <h3>How the car decides</h3>
-  <div class="flow">
-    <div class="n a"><b>What the car knows</b><span>Camera image, its speed and the planned route</span></div>
-    <div class="n b"><b>Driving network</b><span>Learned by copying an expert driver</span></div>
-    <div class="n c"><b>Object detector</b><span>Cars, people, traffic lights and signs</span></div>
-    <div class="n d"><b>Safety layer</b><span>Slows down or stops when the network doesn't react</span></div>
-    <div class="n e"><b>The car moves</b><span>Steering, throttle and brake</span></div>
+  <figure class="wide" id="drive">
+    <img src="../images/drive-1-en.webp" width="1920" height="780" alt="The car has spotted a stop sign and is stopping, and a map shows the planned left turn">
+    <img src="../images/drive-2-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car is waiting at a red light, with another car next to it">
+    <img src="../images/drive-3-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car has made an emergency stop, with a person crossing the road 9 metres ahead">
+  </figure>
+  <h3>How the car decided at that moment</h3>
+  <div class="flow" id="flow" aria-live="polite">
+    <div class="n a"><b>What the car knows</b><span>Camera image, speed and the planned route</span><em>Doing 7 km/h, turning left in 10 m</em></div>
+    <div class="n b"><b>Driving network</b><span>Learned by copying an expert driver</span><em>Told to turn left</em></div>
+    <div class="n c"><b>Object detector</b><span>Looks for cars, people, lights and signs</span><em>Sees a stop sign</em></div>
+    <div class="n d"><b>Safety layer</b><span>Steps in when the driving network doesn't react</span><em>Stopping, 2.3 m to go</em></div>
+    <div class="n e"><b>Result</b><span>Steering, throttle and brake</span><em>The car rolls up to the sign</em></div>
   </div>
-  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The pictures are real frames from my test drives.</p>
+  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The pictures and values are real, from my test drives in the CARLA simulator.</p>
 </section>
 
 <section class="term tile" id="terminovnik" aria-labelledby="t-h">
@@ -168,6 +171,7 @@
     <img class="p3" src="../images/terminovnik-watch.webp" width="500" height="534" loading="lazy" alt="Next class on an Apple Watch">
   </div>
 </section>
+
 </div>
 
 <div class="pair">
@@ -180,11 +184,11 @@
   </ol>
 </section>
 <section class="earlier tile" id="earlier" aria-labelledby="e-h">
-  <h2 id="e-h">Earlier projects</h2>
+  <h2 id="e-h">More projects</h2>
   <ul>
-    <li><b>Budgeting app</b><span>C++ and Qt</span></li>
-    <li><b>Food ordering backend</b><span>C#</span></li>
-    <li><b>Restaurant review site</b><span>TypeScript</span></li>
+    <li><b>Budgeting app</b><p>Income and spending, limits for categories and charts.</p><span>C++ and Qt</span></li>
+    <li><b>Food ordering backend</b><p>Payments and order status in real time.</p><span>C#, ASP.NET Core and PostgreSQL</span></li>
+    <li><b>Restaurant review site</b><p>A joint project of two.</p><span>TypeScript, Node.js and Docker</span></li>
   </ul>
 </section>
 </div>

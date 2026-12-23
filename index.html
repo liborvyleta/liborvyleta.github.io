@@ -137,20 +137,23 @@
   <p class="kind">Diplomová práce</p>
   <h2 id="c-h">Auto, které se učí řídit samo.</h2>
   <p class="big">Neuronová síť se učí řídit v simulátoru CARLA tím, že napodobuje expertního řidiče. Druhá síť hlídá auta, lidi, semafory a značky. Když ta první nezareaguje, bezpečnostní vrstva auto zpomalí nebo zastaví.</p>
-  <figure class="wide"><img src="images/thesis-stop-cs.webp" width="1920" height="780" alt="Pohled z auta: všimlo si stopky a zastavuje, mapa ukazuje naplánované odbočení vlevo"></figure>
-  <div class="two">
-    <figure><img src="images/thesis-red-light-cs.webp" width="1212" height="624" loading="lazy" alt="Auto čeká na červenou, označené jsou semafory a další auto"></figure>
-    <figure><img src="images/thesis-person-cs.webp" width="1212" height="624" loading="lazy" alt="Auto brzdí před člověkem, který přechází silnici"></figure>
+  <div class="seg-ctl" id="moments" role="group" aria-label="Situace na silnici">
+    <button aria-pressed="true">Stopka</button><button aria-pressed="false">Červená</button><button aria-pressed="false">Člověk na silnici</button>
   </div>
-  <h3>Jak se auto rozhoduje</h3>
-  <div class="flow">
-    <div class="n a"><b>Co auto ví</b><span>Obraz z kamery, svou rychlost a naplánovanou trasu</span></div>
-    <div class="n b"><b>Řídicí síť</b><span>Učila se od expertního řidiče</span></div>
-    <div class="n c"><b>Detektor objektů</b><span>Auta, lidé, semafory a značky</span></div>
-    <div class="n d"><b>Bezpečnostní vrstva</b><span>Zpomalí nebo zastaví, když síť nezareaguje</span></div>
-    <div class="n e"><b>Auto jede</b><span>Volant, plyn a brzda</span></div>
+  <figure class="wide" id="drive">
+    <img src="images/drive-1-cs.webp" width="1920" height="780" alt="Auto si všimlo stopky a zastavuje, mapa ukazuje naplánované odbočení vlevo">
+    <img src="images/drive-2-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto stojí na křižovatce na červenou, vedle něj čeká další auto">
+    <img src="images/drive-3-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto nouzově zabrzdilo, 9 metrů před ním přechází silnici člověk">
+  </figure>
+  <h3>Jak se auto v tu chvíli rozhodlo</h3>
+  <div class="flow" id="flow" aria-live="polite">
+    <div class="n a"><b>Co auto ví</b><span>Obraz z kamery, rychlost a naplánovaná trasa</span><em>Jede 7 km/h, za 10 m odbočuje vlevo</em></div>
+    <div class="n b"><b>Řídicí síť</b><span>Učila se napodobováním expertního řidiče</span><em>Dostává pokyn odbočit vlevo</em></div>
+    <div class="n c"><b>Detektor objektů</b><span>Hledá auta, lidi, semafory a značky</span><em>Vidí stopku</em></div>
+    <div class="n d"><b>Bezpečnostní vrstva</b><span>Zasáhne, když řídicí síť nereaguje</span><em>Zastavuje, zbývá 2,3 m</em></div>
+    <div class="n e"><b>Výsledek</b><span>Volant, plyn a brzda</span><em>Auto dojíždí ke stopce</em></div>
   </div>
-  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky bezpečnostní vrstvě bezpečnější. Snímky jsou skutečné záběry z mých testovacích jízd.</p>
+  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky bezpečnostní vrstvě bezpečnější. Snímky i údaje jsou skutečné, z mých testovacích jízd v simulátoru CARLA.</p>
 </section>
 
 <section class="term tile" id="terminovnik" aria-labelledby="t-h">
@@ -168,6 +171,7 @@
     <img class="p3" src="images/terminovnik-watch.webp" width="500" height="534" loading="lazy" alt="Další hodina na Apple Watch">
   </div>
 </section>
+
 </div>
 
 <div class="pair">
@@ -180,11 +184,11 @@
   </ol>
 </section>
 <section class="earlier tile" id="earlier" aria-labelledby="e-h">
-  <h2 id="e-h">Starší projekty</h2>
+  <h2 id="e-h">Další projekty</h2>
   <ul>
-    <li><b>Aplikace pro správu rozpočtu</b><span>C++ a Qt</span></li>
-    <li><b>Server pro objednávání jídla</b><span>C#</span></li>
-    <li><b>Web s recenzemi restaurací</b><span>TypeScript</span></li>
+    <li><b>Správa rozpočtu</b><p>Příjmy a výdaje, limity pro kategorie a grafy.</p><span>C++ a Qt</span></li>
+    <li><b>Server pro objednávání jídla</b><p>Platby a stav objednávky v reálném čase.</p><span>C#, ASP.NET Core a PostgreSQL</span></li>
+    <li><b>Web s recenzemi restaurací</b><p>Společný projekt ve dvou.</p><span>TypeScript, Node.js a Docker</span></li>
   </ul>
 </section>
 </div>

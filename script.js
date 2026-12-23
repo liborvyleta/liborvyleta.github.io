@@ -159,6 +159,23 @@ if (!calm) {
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !used) requestAnimationFrame(demo); }, { threshold: .5 }).observe(area);
 }
 
+/* Three moments from the test drives */
+const moments = tr([
+  ["Jede 7 km/h, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí stopku", "Zastavuje, zbývá 2,3 m", "Auto dojíždí ke stopce"],
+  ["Stojí, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí semafory a dvě auta", "Drží auto na červenou", "Auto stojí na brzdě"],
+  ["Stojí, za 140 m odbočuje vpravo", "Dostává pokyn jet po silnici", "Vidí člověka na silnici", "Nouzová brzda, člověk je 9 m daleko", "Auto stojí na brzdě"]
+], [
+  ["Doing 7 km/h, turning left in 10 m", "Told to turn left", "Sees a stop sign", "Stopping, 2.3 m to go", "The car rolls up to the sign"],
+  ["Standing still, turning left in 10 m", "Told to turn left", "Sees the traffic lights and two cars", "Holds the car at the red light", "The car stands on the brake"],
+  ["Standing still, turning right in 140 m", "Told to follow the road", "Sees a person on the road", "Emergency brake, the person is 9 m away", "The car stands on the brake"]
+]);
+const tabs = [...$("moments").children], views = [...$("drive").children], lines = [...$("flow").querySelectorAll("em")];
+tabs.forEach((b, i) => b.addEventListener("click", () => {
+  tabs.forEach((t, k) => t.setAttribute("aria-pressed", k === i));
+  views.forEach((v, k) => v.hidden = k !== i);
+  lines.forEach((l, k) => l.textContent = moments[i][k]);
+}));
+
 /* The film opens over the page */
 const player = $("player"), film = player.querySelector("video");
 function play() { player.showModal(); film.play().catch(() => {}); }
