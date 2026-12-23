@@ -33,15 +33,19 @@ redraw();
 addEventListener("load", () => sprays.forEach(spray));
 addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
 
-/* Wavy edge of the round button */
-{
-  let d = "";
-  for (let i = 0; i <= 360; i += 2) {
-    const a = i * Math.PI / 180, r = 93 + 5 * Math.cos(a * 22);
-    d += (i ? "L" : "M") + (r * Math.cos(a)).toFixed(1) + " " + (r * Math.sin(a)).toFixed(1);
-  }
-  $("scallop").setAttribute("d", d + "Z");
-}
+/* Links inside the page only scroll, the address stays clean */
+const jump = id => {
+  const el = id && $(id);
+  if (!el) return scrollTo({ top: 0 });
+  el.scrollIntoView();
+  el.tabIndex = -1; el.focus({ preventScroll: true });
+};
+document.addEventListener("click", ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+  const a = ev.target.closest('a[href^="#"], #home-link');
+  if (a) { ev.preventDefault(); jump(a.hash.slice(1)); }
+});
+if (location.hash) addEventListener("load", () => setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 100));
 
 /* The arrow drives the route once and draws it on the way */
 if (!calm) {
@@ -99,7 +103,7 @@ function choose(i) {
   tiles.forEach((t, k) => t.classList.toggle("f", k === pick));
 }
 function say(text, icon) { light(""); seg.style.display = "none"; hudText.textContent = text; hudIcon.innerHTML = icon; }
-function open() { const to = go[pick][3]; if (to === "film") play(); else location.href = to; }
+function open() { const to = go[pick][3]; if (to === "film") play(); else if (to[0] === "#") jump(to.slice(1)); else location.href = to; }
 function touch(x, y) { finger.style.transform = `translate(${x}px,${y}px)`; finger.classList.add("show"); }
 
 /* A slide moves the level by how far the finger went, as in the app */
@@ -175,6 +179,62 @@ tabs.forEach((b, i) => b.addEventListener("click", () => {
   views.forEach((v, k) => v.hidden = k !== i);
   lines.forEach((l, k) => l.textContent = moments[i][k]);
 }));
+
+/* Darts: a game of 501, finished on a double */
+{
+  const NS = "http://www.w3.org/2000/svg", board = $("board"), rest = $("rest"), slots = [...$("turn").children], note = $("note");
+  const order = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+  const add = (tag, at, into = board) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return into.appendChild(e); };
+  const pt = (r, deg) => { const a = deg * Math.PI / 180; return (r * Math.sin(a)).toFixed(2) + " " + (-r * Math.cos(a)).toFixed(2); };
+  const wedge = (r1, r2, i) => { const a = i * 18 - 9, b = a + 18; return `M${pt(r1, a)}L${pt(r2, a)}A${r2} ${r2} 0 0 1 ${pt(r2, b)}L${pt(r1, b)}A${r1} ${r1} 0 0 0 ${pt(r1, a)}Z`; };
+  const fields = {};
+  add("circle", { r: 225, fill: "#1b1f27" });
+  order.forEach((n, i) => {
+    const dark = i % 2 === 0, plain = dark ? "#0b0d11" : "#efe7d2", ring = dark ? "#e0304f" : "#1c9a58";
+    for (const [key, r1, r2, fill] of [["a", 15.9, 99, plain], ["T", 99, 107, ring], ["b", 107, 162, plain], ["D", 162, 170, ring]])
+      fields[key + n] = add("path", { d: wedge(r1, r2, i), fill, stroke: "#8b93a3", "stroke-width": .7 });
+    const [x, y] = pt(196, i * 18).split(" ");
+    add("text", { x, y, fill: "#fff", "font-size": 25, "font-weight": 600, "text-anchor": "middle", dy: ".36em" }).textContent = n;
+  });
+  fields.b25 = add("circle", { r: 15.9, fill: "#1c9a58", stroke: "#8b93a3", "stroke-width": .7 });
+  fields.D25 = add("circle", { r: 6.35, fill: "#e0304f", stroke: "#8b93a3", "stroke-width": .7 });
+  const stuck = add("g", {});
+  const read = (x, y) => {
+    const r = Math.hypot(x, y), n = order[Math.round((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360 / 18) % 20];
+    if (r <= 6.35) return [50, "Bull", true, "D25"];
+    if (r <= 15.9) return [25, "25", false, "b25"];
+    if (r > 170) return [0, tr("Mimo", "Miss")];
+    if (r >= 162) return [2 * n, "D" + n, true, "D" + n];
+    if (r >= 99 && r <= 107) return [3 * n, "T" + n, false, "T" + n];
+    return [n, "" + n, false, (r < 99 ? "a" : "b") + n];
+  };
+  let left = 501, before = 501, darts = 0, total = 0, over = false;
+  const hint = () => left === 50 ? tr("Trefte střed a máte vyhráno.", "Hit the bull to win.")
+    : left <= 40 && left % 2 === 0 ? tr(`Trefte double ${left / 2} a máte vyhráno. Je to úzký pruh na okraji.`, `Hit double ${left / 2} to win, the thin ring at the edge.`) : "";
+  const clear = () => { stuck.replaceChildren(); slots.forEach(s => { s.textContent = ""; s.className = ""; }); darts = 0; before = left; };
+  const hit = (x, y) => {
+    if (over) { left = 501; total = 0; over = false; clear(); }
+    if (darts === 3) clear();
+    const [pts, name, double, field] = read(x, y), dart = add("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, stuck);
+    add("path", { class: "dart", d: "M0 0 13 22", stroke: "#fff", "stroke-width": 2.4, "stroke-linecap": "round" }, dart);
+    add("path", { class: "dart", d: "M13 22 22 25 32 42 27 44 24 40 22 46 17 47 11 29Z", fill: "#2460ff", stroke: "#fff", "stroke-width": 1.6, "stroke-linejoin": "round" }, dart);
+    add("circle", { class: "dart", r: 2.2, fill: "#fff" }, dart);
+    if (field) { const f = fields[field]; f.classList.remove("hit"); f.getBoundingClientRect(); f.classList.add("hit"); }
+    slots[darts].textContent = name; slots[darts].className = "f"; darts++; total++;
+    const next = left - pts;
+    if (next === 0 && double) { left = 0; over = true; note.textContent = tr(`Vyhráli jste, celkem na ${total} šipek.`, `You win with ${total} darts.`); }
+    else if (next < 2) { left = before; darts = 3; note.textContent = tr(`Přehozeno, vracíte se na ${left}. Hra musí skončit doublem přesně na nule.`, `Bust, back to ${left}. You have to finish on zero with a double.`); }
+    else { left = next; note.textContent = (darts === 3 ? tr(`Za tři šipky ${before - left}. `, `${before - left} with three darts. `) : "") + hint(); }
+    rest.textContent = left;
+  };
+  board.addEventListener("click", ev => { const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(board.getScreenCTM().inverse()); hit(p.x, p.y); });
+  $("throw").addEventListener("click", () => {
+    const now = over ? 501 : left, end = now === 50 ? 25 : now <= 40 && now % 2 === 0 ? now / 2 : 0;
+    const aim = end === 25 ? [0, 0] : end ? [166, end] : now < 60 ? [130, now % 2 ? 1 : 2] : [103, 20];
+    const a = order.indexOf(aim[1] || 20) * 18 * Math.PI / 180, off = () => (Math.random() + Math.random() + Math.random() - 1.5) * 26;
+    hit(aim[0] * Math.sin(a) + off(), -aim[0] * Math.cos(a) + off());
+  });
+}
 
 /* The film opens over the page */
 const player = $("player"), film = player.querySelector("video");

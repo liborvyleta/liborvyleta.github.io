@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libor Výleta</title>
-<meta name="description" content="Machine learning, software and apps for Mac and iPhone. I teach a car to drive itself and build the apps Brinkpad and Termínovník.">
+<title>Libor Výleta | Robotics Software Engineer</title>
+<meta name="description" content="Libor Výleta is a Robotics Software Engineer working with humanoid robots and machine learning, and builds apps for Mac and iPhone. See the projects.">
+<meta name="author" content="Libor Výleta">
 <link rel="canonical" href="https://liborvyleta.dev/en/">
 <link rel="alternate" hreflang="cs" href="https://liborvyleta.dev/">
 <link rel="alternate" hreflang="en" href="https://liborvyleta.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://liborvyleta.dev/">
 <meta name="theme-color" content="#2460ff">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Libor Výleta">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:url" content="https://liborvyleta.dev/en/">
-<meta property="og:title" content="Libor Výleta">
-<meta property="og:description" content="Machine learning, software and apps for Mac and iPhone.">
-<meta property="og:image" content="https://liborvyleta.dev/images/share-en.png">
+<meta property="og:title" content="Libor Výleta | Robotics, AI and apps">
+<meta property="og:description" content="Robotics Software Engineer. See the self-driving car, the apps and the smart home.">
+<meta property="og:image" content="https://liborvyleta.dev/images/share-en.png?v=b669201b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Libor Výleta in front of a navigation map, next to the words Robotics, AI and apps">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../images/touch-icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" as="image" href="../images/libor.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="../style.css?v=026e6abe">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Libor Výleta","url":"https://liborvyleta.dev/","jobTitle":"Machine learning engineer","worksFor":{"@type":"Organization","name":"Blogic"},"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/en/#page","url":"https://liborvyleta.dev/en/","name":"Libor Výleta","inLanguage":"en","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Tomas Bata University in Zlín","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}]}
 </script>
 </head>
 <body>
 <div class="sheet" id="top">
 
 <header>
-  <a class="name" href="#top">Libor Výleta</a>
+  <a class="name" id="home-link" href="./">Libor Výleta</a>
   <nav aria-label="Main">
-    <a href="#brinkpad">Brinkpad</a>
     <a href="#car">Self-driving car</a>
+    <a href="#brinkpad">Brinkpad</a>
     <a href="#terminovnik">Termínovník</a>
+    <a href="#home">Smart home</a>
+    <a href="#darts">Darts</a>
     <a href="#about">About</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language"><a href="../" lang="cs" hreflang="cs" aria-label="Čeština">CZ</a><b aria-current="true">EN</b></div>
-  <a class="btn" href="https://www.linkedin.com/in/libor-vyleta/">Let's talk</a>
+  <div class="lang" role="group" aria-label="Language"><a href="../" lang="cs" hreflang="cs" aria-label="CZ, čeština">CZ</a><b aria-current="true">EN</b></div>
+  <a class="btn" href="#contact">Let's talk</a>
 </header>
 
 <main>
 <div class="top tile">
   <section class="hero" aria-labelledby="h">
     <div class="glow g1"></div><canvas class="spray" data-spots="1.02,.5,.62,1" data-narrow=".95,.8,.6,1"></canvas>
-    <h1 id="h">Machine <span>learning &amp;</span> apps <svg class="star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0C31.500 21 39 28.500 60 30C39 31.500 31.500 39 30 60C28.500 39 21 31.500 0 30C21 28.500 28.500 21 30 0Z"/></svg></h1>
+    <h1 id="h">Robotics, <span>AI &amp;</span> apps <svg class="star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0C31.500 21 39 28.500 60 30C39 31.500 31.500 39 30 60C28.500 39 21 31.500 0 30C21 28.500 28.500 21 30 0Z"/></svg></h1>
     <a class="btn" href="#work">See my work <svg class="ar down"><use href="#arrow"/></svg></a>
   </section>
 
-  <section class="hi" aria-label="Introduction">
-    <p class="who"><small>Hi, I'm</small> Libor Výleta</p>
-    <p class="lead">I'm a machine learning engineer at <a href="https://www.blogic.cz">Blogic</a> and a master's student at <a href="https://www.utb.cz/en/">Tomas Bata University</a> in Zlín, Czechia. I also build apps for <a href="#brinkpad">Mac</a> and <a href="#terminovnik">iPhone</a>, and I like them to feel as if they came with the device.</p>
+  <section class="hi" aria-labelledby="who">
+    <h2 class="who" id="who"><small>Hi, I'm</small> Libor Výleta</h2>
+    <p class="lead">I'm a Robotics Software Engineer at <a href="https://www.blogic.cz">Blogic</a>, with experience in humanoid robotics and machine learning, and a master's student at <a href="https://www.utb.cz/en/">Tomas Bata University</a> in Zlín, Czechia. I also build apps for <a href="#brinkpad">Mac</a> and <a href="#terminovnik">iPhone</a>, and I like them to feel as if they came with the device.</p>
     <div class="btns">
       <a class="btn dark" href="https://github.com/liborvyleta">GitHub</a>
       <a class="btn line" href="https://www.linkedin.com/in/libor-vyleta/">LinkedIn</a>
@@ -72,26 +82,30 @@
     </g>
     <image href="../images/libor.webp" width="1122" height="1402" clip-path="url(#head)"/>
   </svg>
-
-  <a class="seal" href="https://www.linkedin.com/in/libor-vyleta/"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path id="scallop"/></svg><span>Say hello<svg class="ar"><use href="#arrow"/></svg></span></a>
 </div>
 
 <section class="do" aria-labelledby="do-h">
   <h2 id="do-h">What I do</h2>
   <div class="cards">
-    <a class="card c1" href="#car">
+    <a class="card c1" href="#about">
+      <svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="19" rx="7"/><path d="M19 14v2M29 14v2M24 24v5M9 43v-6a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v6M18 43v-5M30 43v-5"/></svg>
+      <h3>Humanoid robotics</h3>
+      <ul><li>Robot simulation in NVIDIA Isaac Sim</li><li>Teleoperation</li><li>Embedded systems</li></ul>
+      <i><svg class="ar down"><use href="#arrow"/></svg></i>
+    </a>
+    <a class="card c2" href="#car">
       <svg viewBox="0 0 48 48"><circle cx="8" cy="12" r="4"/><circle cx="8" cy="36" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="40" cy="12" r="4"/><circle cx="40" cy="36" r="4"/><path d="M11.500 14.500 20.500 21.500M11.500 33.500 20.500 26.500M27.500 21.500 36.500 14.500M27.500 26.500 36.500 33.500"/></svg>
       <h3>Machine learning</h3>
       <ul><li>Python and PyTorch</li><li>Networks that learn by copying an expert</li><li>Finding objects in a camera image</li></ul>
       <i><svg class="ar down"><use href="#arrow"/></svg></i>
     </a>
-    <a class="card c2" href="#brinkpad">
+    <a class="card c3" href="#brinkpad">
       <svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="6"/><path d="M36 17v14M12 17v14M19 15h10M19 33h10"/></svg>
       <h3>Apps for Mac, iPhone and Apple Watch</h3>
       <ul><li>Swift and SwiftUI</li><li>Widgets, Live Activities and Siri</li><li>Design in the style of the system</li></ul>
       <i><svg class="ar down"><use href="#arrow"/></svg></i>
     </a>
-    <a class="card c3" href="#earlier">
+    <a class="card c4" href="#earlier">
       <svg viewBox="0 0 48 48"><path d="M15 13 4 24l11 11M33 13l11 11-11 11M28 8l-8 32"/></svg>
       <h3>Software</h3>
       <ul><li>C++ and Qt</li><li>C# and ASP.NET Core</li><li>TypeScript and Node.js</li><li>PostgreSQL and Docker</li></ul>
@@ -101,8 +115,31 @@
 </section>
 
 <div id="work">
+<section class="car tile" id="car" aria-labelledby="c-h">
+  <p class="kind">Master's thesis</p>
+  <h2 id="c-h">A car that learns to drive itself.</h2>
+  <p class="big">A neural network learns to drive in the CARLA simulator by copying an expert driver. A second network watches for cars, people, traffic lights and signs. When the first one doesn't react, a safety layer slows the car down or stops it.</p>
+  <div class="seg-ctl" id="moments" role="group" aria-label="Moments on the road">
+    <button aria-pressed="true">Stop sign</button><button aria-pressed="false">Red light</button><button aria-pressed="false">Person on the road</button>
+  </div>
+  <figure class="wide" id="drive">
+    <img src="../images/drive-1-en.webp" width="1920" height="780" loading="lazy" alt="The car has spotted a stop sign and is stopping, and a map shows the planned left turn">
+    <img src="../images/drive-2-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car is waiting at a red light, with another car next to it">
+    <img src="../images/drive-3-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car has made an emergency stop, with a person crossing the road 9 metres ahead">
+  </figure>
+  <h3>How the car decided at that moment</h3>
+  <div class="flow" id="flow" aria-live="polite">
+    <div class="n a"><b>What the car knows</b><span>Camera image, speed and the planned route</span><em>Doing 7 km/h, turning left in 10 m</em></div>
+    <div class="n b"><b>Driving network</b><span>Learned by copying an expert driver</span><em>Told to turn left</em></div>
+    <div class="n c"><b>Object detector</b><span>Looks for cars, people, lights and signs</span><em>Sees a stop sign</em></div>
+    <div class="n d"><b>Safety layer</b><span>Steps in when the driving network doesn't react</span><em>Stopping, 2.3 m to go</em></div>
+    <div class="n e"><b>Result</b><span>Steering, throttle and brake</span><em>The car rolls up to the sign</em></div>
+  </div>
+  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The pictures and values are real, from my test drives in the CARLA simulator.</p>
+</section>
+
 <section class="brink tile" id="brinkpad" aria-labelledby="b-h">
-  <img class="icon" src="../images/brinkpad-icon.png" width="96" height="96" alt="">
+  <img class="icon" src="../images/brinkpad-icon.png" width="96" height="96" loading="lazy" alt="">
   <p class="kind">Brinkpad</p>
   <h2 id="b-h">Your trackpad has four edges. Put them to work.</h2>
   <p class="big">Slide along an edge to change the volume, brightness or keyboard light, or to open an app. Press a corner to mute your microphone in any call.</p>
@@ -113,7 +150,7 @@
 
   <p class="try">Try it. Slide along an edge or press a corner.</p>
   <div class="pad" id="pad">
-    <img src="../images/trackpad.webp" width="1920" height="975" alt="A MacBook trackpad">
+    <img src="../images/trackpad.webp" width="1920" height="975" loading="lazy" alt="A MacBook trackpad">
     <div class="keys"></div>
     <div class="area">
       <div class="edge right" data-e="right" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Volume" aria-valuemin="0" aria-valuemax="16" aria-valuenow="9"></div>
@@ -133,29 +170,6 @@
   <p class="foot">Free and open source on <a href="https://github.com/liborvyleta/Brinkpad">GitHub</a>. For macOS 14 and later, only a 1 MB download. The first time, you have to allow the app in System Settings: <a href="https://github.com/liborvyleta/Brinkpad#install">see how</a>.</p>
 </section>
 
-<section class="car tile" id="car" aria-labelledby="c-h">
-  <p class="kind">Master's thesis</p>
-  <h2 id="c-h">A car that learns to drive itself.</h2>
-  <p class="big">A neural network learns to drive in the CARLA simulator by copying an expert driver. A second network watches for cars, people, traffic lights and signs. When the first one doesn't react, a safety layer slows the car down or stops it.</p>
-  <div class="seg-ctl" id="moments" role="group" aria-label="Moments on the road">
-    <button aria-pressed="true">Stop sign</button><button aria-pressed="false">Red light</button><button aria-pressed="false">Person on the road</button>
-  </div>
-  <figure class="wide" id="drive">
-    <img src="../images/drive-1-en.webp" width="1920" height="780" alt="The car has spotted a stop sign and is stopping, and a map shows the planned left turn">
-    <img src="../images/drive-2-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car is waiting at a red light, with another car next to it">
-    <img src="../images/drive-3-en.webp" width="1920" height="780" loading="lazy" hidden alt="The car has made an emergency stop, with a person crossing the road 9 metres ahead">
-  </figure>
-  <h3>How the car decided at that moment</h3>
-  <div class="flow" id="flow" aria-live="polite">
-    <div class="n a"><b>What the car knows</b><span>Camera image, speed and the planned route</span><em>Doing 7 km/h, turning left in 10 m</em></div>
-    <div class="n b"><b>Driving network</b><span>Learned by copying an expert driver</span><em>Told to turn left</em></div>
-    <div class="n c"><b>Object detector</b><span>Looks for cars, people, lights and signs</span><em>Sees a stop sign</em></div>
-    <div class="n d"><b>Safety layer</b><span>Steps in when the driving network doesn't react</span><em>Stopping, 2.3 m to go</em></div>
-    <div class="n e"><b>Result</b><span>Steering, throttle and brake</span><em>The car rolls up to the sign</em></div>
-  </div>
-  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The pictures and values are real, from my test drives in the CARLA simulator.</p>
-</section>
-
 <section class="term tile" id="terminovnik" aria-labelledby="t-h">
   <div class="glow g2"></div><canvas class="spray" data-spots=".78,.55,.5,1" data-narrow=".5,.86,.34,1"></canvas>
   <div class="txt">
@@ -172,13 +186,59 @@
   </div>
 </section>
 
+<section class="home tile" id="home" aria-labelledby="o-h">
+  <div class="home-t">
+    <p class="kind">Bachelor's thesis</p>
+    <h2 id="o-h">The whole home in one place.</h2>
+    <p class="big">The air conditioning, dishwasher, TVs, boiler, solar panels and printer each had their own app. I brought them together in openHAB, running on a Raspberry Pi in a family house.</p>
+    <a class="btn" href="https://github.com/liborvyleta/smart-home-openhab">See it on GitHub <svg class="ar"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="phones"><img src="../images/home-phones.webp" width="2000" height="860" loading="lazy" alt="Five phone screens: a bedroom, the living room and kitchen, solar energy charts, the boiler and a solar overview"></div>
+  <div class="bento">
+    <figure><img src="../images/home-air.webp" width="960" height="800" loading="lazy" alt="An air conditioning unit on a green wall, switched on and showing 23 degrees"><figcaption><b>Air conditioning from a phone</b><span>Power, temperature and fan speed in three rooms.</span></figcaption></figure>
+    <figure><img src="../images/home-dishwasher.webp" width="900" height="750" loading="lazy" alt="An open dishwasher and a message on the phone, in Czech, that it wasn't turned on because the door is open"><figcaption><b>The dishwasher checks its door</b><span>It won't start with the door open, and the phone tells you why.</span></figcaption></figure>
+    <figure><img src="../images/home-station.webp" width="960" height="800" loading="lazy" alt="A white box with a display and a blue button, connected to a temperature probe"><figcaption><b>My own temperature station</b><span>I designed the box and 3D-printed it. It sends the temperature every 30 seconds.</span></figcaption></figure>
+  </div>
+  <p class="foot"><a href="https://www.openhab.org">openHAB</a> is an open-source platform developed by its community. I connected the devices, put together the pages in the app, wrote the rules and scripts and made the temperature station.</p>
+</section>
+
+<section class="darts tile" id="darts" aria-labelledby="d-h">
+  <div class="d-t">
+    <p class="kind">Darts</p>
+    <h2 id="d-h">You throw. The camera keeps the score.</h2>
+    <p class="big">dartcam watches the board with a webcam or a phone, works out where each dart landed and counts the game for you.</p>
+    <a class="btn white" href="https://github.com/liborvyleta/dartcam">See it on GitHub <svg class="ar"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="game" id="game">
+    <svg id="board" viewBox="-228 -228 456 456" role="img" aria-label="A dartboard"></svg>
+    <div class="score">
+      <p class="try">Play 501. Click the board to throw.</p>
+      <p class="rest"><b id="rest">501</b> <span>to go</span></p>
+      <ol id="turn"><li></li><li></li><li></li></ol>
+      <p id="note" aria-live="polite"></p>
+      <button class="btn" id="throw">Throw for me</button>
+    </div>
+  </div>
+  <div class="eye">
+    <figure><img src="../images/darts-camera.webp" width="1440" height="791" loading="lazy" alt="A dartboard seen by the camera with three darts, the app has drawn the fields and the hits over it"></figure>
+    <div>
+      <h3>How it finds a dart</h3>
+      <ol>
+        <li>It compares the picture before and after the throw.</li>
+        <li>It finds the dart and tells which end is the tip.</li>
+        <li>It works out where the tip is on the board and reads the score.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="foot">The camera picture comes from a simulation, where the app gets 97% of throws right with three cameras. With a single phone in a real room, it still makes many mistakes.</p>
+</section>
 </div>
 
 <div class="pair">
 <section class="about tile" id="about" aria-labelledby="a-h">
   <h2 id="a-h">Work and studies</h2>
   <ol>
-    <li><time>Since 2025</time><b>Machine learning engineer</b><span>Blogic</span></li>
+    <li><time>Since 2025</time><b>Robotics Software Engineer</b><span>Blogic, first as a machine learning engineer</span></li>
     <li><time>2025 to 2027</time><b>Master's in information technology</b><span>Tomas Bata University in Zlín</span></li>
     <li><time>2022 to 2025</time><b>Bachelor's in software engineering</b><span>Tomas Bata University in Zlín</span></li>
   </ol>
@@ -195,7 +255,7 @@
 </main>
 </div>
 
-<footer>
+<footer id="contact">
   <canvas class="spray" data-c="#ffffff" data-spots="1,1,.5,.6"></canvas>
   <h2>Let's talk</h2>
   <p>The easiest way to reach me is LinkedIn.</p>
@@ -208,6 +268,6 @@
 
 <dialog id="player" aria-label="Brinkpad film"><video controls playsinline preload="none" src="../video/brinkpad.mp4"></video><form method="dialog"><button>Close</button></form></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-<script src="../script.js"></script>
+<script src="../script.js?v=32eb0533"></script>
 </body>
 </html>

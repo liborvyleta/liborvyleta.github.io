@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libor Výleta</title>
-<meta name="description" content="Strojové učení, software a aplikace pro Mac a iPhone. Učím auto řídit samo a vyvíjím aplikace Brinkpad a Termínovník.">
+<title>Libor Výleta | Robotika, strojové učení a aplikace</title>
+<meta name="description" content="Libor Výleta je Robotics Software Engineer. Věnuje se humanoidní robotice a strojovému učení a vyvíjí aplikace pro Mac a iPhone. Podívejte se na projekty.">
+<meta name="author" content="Libor Výleta">
 <link rel="canonical" href="https://liborvyleta.dev/">
 <link rel="alternate" hreflang="cs" href="https://liborvyleta.dev/">
 <link rel="alternate" hreflang="en" href="https://liborvyleta.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://liborvyleta.dev/">
 <meta name="theme-color" content="#2460ff">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Libor Výleta">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://liborvyleta.dev/">
-<meta property="og:title" content="Libor Výleta">
-<meta property="og:description" content="Strojové učení, software a aplikace pro Mac a iPhone.">
-<meta property="og:image" content="https://liborvyleta.dev/images/share-cs.png">
+<meta property="og:title" content="Libor Výleta | Robotika, AI a aplikace">
+<meta property="og:description" content="Robotics Software Engineer. Podívejte se na autonomní auto, aplikace a chytrou domácnost.">
+<meta property="og:image" content="https://liborvyleta.dev/images/share-cs.png?v=b669201b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Libor Výleta před navigační mapou, vedle nápis Robotika, AI a aplikace">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="images/libor.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=026e6abe">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Libor Výleta","url":"https://liborvyleta.dev/","jobTitle":"Machine learning engineer","worksFor":{"@type":"Organization","name":"Blogic"},"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/#page","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":"cs","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Univerzita Tomáše Bati ve Zlíně","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}]}
 </script>
 </head>
 <body>
 <div class="sheet" id="top">
 
 <header>
-  <a class="name" href="#top">Libor Výleta</a>
+  <a class="name" id="home-link" href="./">Libor Výleta</a>
   <nav aria-label="Hlavní">
-    <a href="#brinkpad">Brinkpad</a>
     <a href="#car">Autonomní auto</a>
+    <a href="#brinkpad">Brinkpad</a>
     <a href="#terminovnik">Termínovník</a>
+    <a href="#home">Chytrá domácnost</a>
+    <a href="#darts">Šipky</a>
     <a href="#about">O mně</a>
   </nav>
-  <div class="lang" role="group" aria-label="Jazyk"><b aria-current="true">CZ</b><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div>
-  <a class="btn" href="https://www.linkedin.com/in/libor-vyleta/">Napište mi</a>
+  <div class="lang" role="group" aria-label="Jazyk"><b aria-current="true">CZ</b><a href="en/" lang="en" hreflang="en" aria-label="EN, English">EN</a></div>
+  <a class="btn" href="#contact">Napište mi</a>
 </header>
 
 <main>
 <div class="top tile">
   <section class="hero" aria-labelledby="h">
     <div class="glow g1"></div><canvas class="spray" data-spots="1.02,.5,.62,1" data-narrow=".95,.8,.6,1"></canvas>
-    <h1 id="h">Strojové <span>učení &amp;</span> aplikace <svg class="star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0C31.500 21 39 28.500 60 30C39 31.500 31.500 39 30 60C28.500 39 21 31.500 0 30C21 28.500 28.500 21 30 0Z"/></svg></h1>
+    <h1 id="h">Robotika, <span>AI &amp;</span> aplikace <svg class="star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0C31.500 21 39 28.500 60 30C39 31.500 31.500 39 30 60C28.500 39 21 31.500 0 30C21 28.500 28.500 21 30 0Z"/></svg></h1>
     <a class="btn" href="#work">Podívejte se na mou práci <svg class="ar down"><use href="#arrow"/></svg></a>
   </section>
 
-  <section class="hi" aria-label="Představení">
-    <p class="who"><small>Ahoj, jsem</small> Libor Výleta</p>
-    <p class="lead">Pracuji jako machine learning engineer ve firmě <a href="https://www.blogic.cz">Blogic</a> a na <a href="https://www.utb.cz">Univerzitě Tomáše Bati</a> ve Zlíně studuji magisterský obor informační technologie. Vyvíjím také aplikace pro <a href="#brinkpad">Mac</a> a <a href="#terminovnik">iPhone</a>. Chci, aby působily, jako by k nim patřily od začátku.</p>
+  <section class="hi" aria-labelledby="who">
+    <h2 class="who" id="who"><small>Ahoj, jsem</small> Libor Výleta</h2>
+    <p class="lead">Pracuji jako Robotics Software Engineer ve firmě <a href="https://www.blogic.cz">Blogic</a>. Mám zkušenosti s humanoidní robotikou a strojovým učením a na <a href="https://www.utb.cz">Univerzitě Tomáše Bati</a> ve Zlíně studuji magisterský obor informační technologie. Vyvíjím také aplikace pro <a href="#brinkpad">Mac</a> a <a href="#terminovnik">iPhone</a>. Chci, aby působily, jako by k nim patřily od začátku.</p>
     <div class="btns">
       <a class="btn dark" href="https://github.com/liborvyleta">GitHub</a>
       <a class="btn line" href="https://www.linkedin.com/in/libor-vyleta/">LinkedIn</a>
@@ -72,26 +82,30 @@
     </g>
     <image href="images/libor.webp" width="1122" height="1402" clip-path="url(#head)"/>
   </svg>
-
-  <a class="seal" href="https://www.linkedin.com/in/libor-vyleta/"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path id="scallop"/></svg><span>Ozvěte se<svg class="ar"><use href="#arrow"/></svg></span></a>
 </div>
 
 <section class="do" aria-labelledby="do-h">
   <h2 id="do-h">Čemu se věnuji</h2>
   <div class="cards">
-    <a class="card c1" href="#car">
+    <a class="card c1" href="#about">
+      <svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="19" rx="7"/><path d="M19 14v2M29 14v2M24 24v5M9 43v-6a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v6M18 43v-5M30 43v-5"/></svg>
+      <h3>Humanoidní robotika</h3>
+      <ul><li>Simulace robota v NVIDIA Isaac Sim</li><li>Řízení robota na dálku</li><li>Vestavěné systémy</li></ul>
+      <i><svg class="ar down"><use href="#arrow"/></svg></i>
+    </a>
+    <a class="card c2" href="#car">
       <svg viewBox="0 0 48 48"><circle cx="8" cy="12" r="4"/><circle cx="8" cy="36" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="40" cy="12" r="4"/><circle cx="40" cy="36" r="4"/><path d="M11.500 14.500 20.500 21.500M11.500 33.500 20.500 26.500M27.500 21.500 36.500 14.500M27.500 26.500 36.500 33.500"/></svg>
       <h3>Strojové učení</h3>
       <ul><li>Python a PyTorch</li><li>Sítě, které se učí napodobováním experta</li><li>Hledání objektů v obraze z kamery</li></ul>
       <i><svg class="ar down"><use href="#arrow"/></svg></i>
     </a>
-    <a class="card c2" href="#brinkpad">
+    <a class="card c3" href="#brinkpad">
       <svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="6"/><path d="M36 17v14M12 17v14M19 15h10M19 33h10"/></svg>
       <h3>Aplikace pro Mac, iPhone a Apple Watch</h3>
       <ul><li>Swift a SwiftUI</li><li>Widgety, živé aktivity a Siri</li><li>Vzhled ve stylu systému</li></ul>
       <i><svg class="ar down"><use href="#arrow"/></svg></i>
     </a>
-    <a class="card c3" href="#earlier">
+    <a class="card c4" href="#earlier">
       <svg viewBox="0 0 48 48"><path d="M15 13 4 24l11 11M33 13l11 11-11 11M28 8l-8 32"/></svg>
       <h3>Software</h3>
       <ul><li>C++ a Qt</li><li>C# a ASP.NET Core</li><li>TypeScript a Node.js</li><li>PostgreSQL a Docker</li></ul>
@@ -101,8 +115,31 @@
 </section>
 
 <div id="work">
+<section class="car tile" id="car" aria-labelledby="c-h">
+  <p class="kind">Diplomová práce</p>
+  <h2 id="c-h">Auto, které se učí řídit samo.</h2>
+  <p class="big">Neuronová síť se učí řídit v simulátoru CARLA tím, že napodobuje expertního řidiče. Druhá síť hlídá auta, lidi, semafory a značky. Když ta první nezareaguje, bezpečnostní vrstva auto zpomalí nebo zastaví.</p>
+  <div class="seg-ctl" id="moments" role="group" aria-label="Situace na silnici">
+    <button aria-pressed="true">Stopka</button><button aria-pressed="false">Červená</button><button aria-pressed="false">Člověk na silnici</button>
+  </div>
+  <figure class="wide" id="drive">
+    <img src="images/drive-1-cs.webp" width="1920" height="780" loading="lazy" alt="Auto si všimlo stopky a zastavuje, mapa ukazuje naplánované odbočení vlevo">
+    <img src="images/drive-2-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto stojí na křižovatce na červenou, vedle něj čeká další auto">
+    <img src="images/drive-3-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto nouzově zabrzdilo, 9 metrů před ním přechází silnici člověk">
+  </figure>
+  <h3>Jak se auto v tu chvíli rozhodlo</h3>
+  <div class="flow" id="flow" aria-live="polite">
+    <div class="n a"><b>Co auto ví</b><span>Obraz z kamery, rychlost a naplánovaná trasa</span><em>Jede 7 km/h, za 10 m odbočuje vlevo</em></div>
+    <div class="n b"><b>Řídicí síť</b><span>Učila se napodobováním expertního řidiče</span><em>Dostává pokyn odbočit vlevo</em></div>
+    <div class="n c"><b>Detektor objektů</b><span>Hledá auta, lidi, semafory a značky</span><em>Vidí stopku</em></div>
+    <div class="n d"><b>Bezpečnostní vrstva</b><span>Zasáhne, když řídicí síť nereaguje</span><em>Zastavuje, zbývá 2,3 m</em></div>
+    <div class="n e"><b>Výsledek</b><span>Volant, plyn a brzda</span><em>Auto dojíždí ke stopce</em></div>
+  </div>
+  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky bezpečnostní vrstvě bezpečnější. Snímky i údaje jsou skutečné, z mých testovacích jízd v simulátoru CARLA.</p>
+</section>
+
 <section class="brink tile" id="brinkpad" aria-labelledby="b-h">
-  <img class="icon" src="images/brinkpad-icon.png" width="96" height="96" alt="">
+  <img class="icon" src="images/brinkpad-icon.png" width="96" height="96" loading="lazy" alt="">
   <p class="kind">Brinkpad</p>
   <h2 id="b-h">Trackpad má čtyři okraje. Využijte je.</h2>
   <p class="big">Přejetím po okraji změníte hlasitost, jas i podsvícení klávesnice, nebo otevřete aplikaci. Stiskem rohu si vypnete mikrofon v jakémkoli hovoru.</p>
@@ -113,7 +150,7 @@
 
   <p class="try">Vyzkoušejte si ho. Přejeďte po okraji nebo stiskněte roh.</p>
   <div class="pad" id="pad">
-    <img src="images/trackpad.webp" width="1920" height="975" alt="Trackpad MacBooku">
+    <img src="images/trackpad.webp" width="1920" height="975" loading="lazy" alt="Trackpad MacBooku">
     <div class="keys"></div>
     <div class="area">
       <div class="edge right" data-e="right" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Hlasitost" aria-valuemin="0" aria-valuemax="16" aria-valuenow="9"></div>
@@ -133,29 +170,6 @@
   <p class="foot">Zdarma a s otevřeným kódem na <a href="https://github.com/liborvyleta/Brinkpad">GitHubu</a>. Pro macOS 14 a novější, stahuje se jen 1 MB. Při prvním spuštění musíte aplikaci povolit v Nastavení systému, <a href="https://github.com/liborvyleta/Brinkpad#install">tady je návod</a>.</p>
 </section>
 
-<section class="car tile" id="car" aria-labelledby="c-h">
-  <p class="kind">Diplomová práce</p>
-  <h2 id="c-h">Auto, které se učí řídit samo.</h2>
-  <p class="big">Neuronová síť se učí řídit v simulátoru CARLA tím, že napodobuje expertního řidiče. Druhá síť hlídá auta, lidi, semafory a značky. Když ta první nezareaguje, bezpečnostní vrstva auto zpomalí nebo zastaví.</p>
-  <div class="seg-ctl" id="moments" role="group" aria-label="Situace na silnici">
-    <button aria-pressed="true">Stopka</button><button aria-pressed="false">Červená</button><button aria-pressed="false">Člověk na silnici</button>
-  </div>
-  <figure class="wide" id="drive">
-    <img src="images/drive-1-cs.webp" width="1920" height="780" alt="Auto si všimlo stopky a zastavuje, mapa ukazuje naplánované odbočení vlevo">
-    <img src="images/drive-2-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto stojí na křižovatce na červenou, vedle něj čeká další auto">
-    <img src="images/drive-3-cs.webp" width="1920" height="780" loading="lazy" hidden alt="Auto nouzově zabrzdilo, 9 metrů před ním přechází silnici člověk">
-  </figure>
-  <h3>Jak se auto v tu chvíli rozhodlo</h3>
-  <div class="flow" id="flow" aria-live="polite">
-    <div class="n a"><b>Co auto ví</b><span>Obraz z kamery, rychlost a naplánovaná trasa</span><em>Jede 7 km/h, za 10 m odbočuje vlevo</em></div>
-    <div class="n b"><b>Řídicí síť</b><span>Učila se napodobováním expertního řidiče</span><em>Dostává pokyn odbočit vlevo</em></div>
-    <div class="n c"><b>Detektor objektů</b><span>Hledá auta, lidi, semafory a značky</span><em>Vidí stopku</em></div>
-    <div class="n d"><b>Bezpečnostní vrstva</b><span>Zasáhne, když řídicí síť nereaguje</span><em>Zastavuje, zbývá 2,3 m</em></div>
-    <div class="n e"><b>Výsledek</b><span>Volant, plyn a brzda</span><em>Auto dojíždí ke stopce</em></div>
-  </div>
-  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky bezpečnostní vrstvě bezpečnější. Snímky i údaje jsou skutečné, z mých testovacích jízd v simulátoru CARLA.</p>
-</section>
-
 <section class="term tile" id="terminovnik" aria-labelledby="t-h">
   <div class="glow g2"></div><canvas class="spray" data-spots=".78,.55,.5,1" data-narrow=".5,.86,.34,1"></canvas>
   <div class="txt">
@@ -172,13 +186,59 @@
   </div>
 </section>
 
+<section class="home tile" id="home" aria-labelledby="o-h">
+  <div class="home-t">
+    <p class="kind">Bakalářská práce</p>
+    <h2 id="o-h">Celá domácnost na jednom místě.</h2>
+    <p class="big">Klimatizace, myčka, televize, bojler, solární elektrárna i tiskárna měly každá svou aplikaci. V systému openHAB jsem je spojil do jedné. Běží na Raspberry Pi v rodinném domě.</p>
+    <a class="btn" href="https://github.com/liborvyleta/smart-home-openhab">Podívat se na GitHub <svg class="ar"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="phones"><img src="images/home-phones.webp" width="2000" height="860" loading="lazy" alt="Pět obrazovek telefonu: pokoj, obývák s kuchyní, grafy solární elektrárny, bojler a přehled výroby"></div>
+  <div class="bento">
+    <figure><img src="images/home-air.webp" width="960" height="800" loading="lazy" alt="Zapnutá klimatizace na zelené stěně ukazuje 23 stupňů"><figcaption><b>Klimatizace z telefonu</b><span>Zapnutí, teplota i rychlost větráku ve třech pokojích.</span></figcaption></figure>
+    <figure><img src="images/home-dishwasher.webp" width="900" height="750" loading="lazy" alt="Otevřená myčka a zpráva v telefonu, že nebyla zapnuta, protože jsou otevřené dveře"><figcaption><b>Myčka hlídá dveře</b><span>S otevřenými dveřmi se nespustí a na telefon přijde zpráva proč.</span></figcaption></figure>
+    <figure><img src="images/home-station.webp" width="960" height="800" loading="lazy" alt="Bílá krabička s displejem a modrým tlačítkem, připojená k teplotnímu čidlu"><figcaption><b>Vlastní teplotní stanice</b><span>Krabičku jsem navrhl a vytiskl na 3D tiskárně. Teplotu posílá každých 30 sekund.</span></figcaption></figure>
+  </div>
+  <p class="foot"><a href="https://www.openhab.org">openHAB</a> je otevřený systém, který vyvíjí jeho komunita. Já jsem v něm propojil zařízení, sestavil obrazovky aplikace, napsal pravidla a skripty a vyrobil teplotní stanici.</p>
+</section>
+
+<section class="darts tile" id="darts" aria-labelledby="d-h">
+  <div class="d-t">
+    <p class="kind">Šipky</p>
+    <h2 id="d-h">Hodíte šipku, kamera spočítá body.</h2>
+    <p class="big">Program dartcam sleduje terč webkamerou nebo telefonem, pozná, kam se šipka zabodla, a počítá hru za vás.</p>
+    <a class="btn white" href="https://github.com/liborvyleta/dartcam">Podívat se na GitHub <svg class="ar"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="game" id="game">
+    <svg id="board" viewBox="-228 -228 456 456" role="img" aria-label="Terč na šipky"></svg>
+    <div class="score">
+      <p class="try">Zahrajte si 501. Házíte kliknutím do terče.</p>
+      <p class="rest"><b id="rest">501</b> <span>zbývá</span></p>
+      <ol id="turn"><li></li><li></li><li></li></ol>
+      <p id="note" aria-live="polite"></p>
+      <button class="btn" id="throw">Hodit za mě</button>
+    </div>
+  </div>
+  <div class="eye">
+    <figure><img src="images/darts-camera.webp" width="1440" height="791" loading="lazy" alt="Terč z pohledu kamery se třemi šipkami, program přes něj nakreslil pole a místa zásahu"></figure>
+    <div>
+      <h3>Jak šipku najde</h3>
+      <ol>
+        <li>Porovná obraz před hodem a po něm.</li>
+        <li>Najde šipku a pozná, na kterém konci má hrot.</li>
+        <li>Přepočítá hrot na terč při pohledu zepředu a přečte body.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="foot">Obrázek z kamery je ze simulace. V ní program se třemi kamerami určí správně 97 % hodů. S jedním telefonem v běžné místnosti se zatím často splete.</p>
+</section>
 </div>
 
 <div class="pair">
 <section class="about tile" id="about" aria-labelledby="a-h">
   <h2 id="a-h">Práce a studium</h2>
   <ol>
-    <li><time>Od roku 2025</time><b>Machine learning engineer</b><span>Blogic</span></li>
+    <li><time>Od roku 2025</time><b>Robotics Software Engineer</b><span>Blogic, na začátku jako machine learning engineer</span></li>
     <li><time>2025 až 2027</time><b>Magisterské studium, informační technologie</b><span>Univerzita Tomáše Bati ve Zlíně</span></li>
     <li><time>2022 až 2025</time><b>Bakalářské studium, softwarové inženýrství</b><span>Univerzita Tomáše Bati ve Zlíně</span></li>
   </ol>
@@ -195,7 +255,7 @@
 </main>
 </div>
 
-<footer>
+<footer id="contact">
   <canvas class="spray" data-c="#ffffff" data-spots="1,1,.5,.6"></canvas>
   <h2>Napište mi</h2>
   <p>Nejsnáz mě zastihnete na LinkedInu.</p>
@@ -208,6 +268,6 @@
 
 <dialog id="player" aria-label="Video o Brinkpadu"><video controls playsinline preload="none" src="video/brinkpad.mp4"></video><form method="dialog"><button>Zavřít</button></form></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-<script src="script.js"></script>
+<script src="script.js?v=32eb0533"></script>
 </body>
 </html>
