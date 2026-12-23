@@ -47,6 +47,12 @@ document.addEventListener("click", ev => {
 });
 if (location.hash) addEventListener("load", () => setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 100));
 
+/* In full screen, Safari on the Mac can draw its tab strip over the top of the page. The menu stays below it. */
+if (/^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints) {
+  const fit = () => document.documentElement.classList.toggle("low", outerWidth >= screen.width && outerHeight >= screen.availHeight);
+  fit(); addEventListener("resize", fit);
+}
+
 /* The arrow drives the route once and draws it on the way */
 if (!calm) {
   const route = $("route"), arrow = $("car-arrow"), len = route.getTotalLength(), time = 3800;
@@ -61,6 +67,64 @@ if (!calm) {
     if (t < 1) requestAnimationFrame(drive); else route.style.strokeDasharray = "";
   };
   requestAnimationFrame(drive);
+}
+
+/* The robot passes what you ask for. Until someone asks, it shows how by itself. */
+{
+  const things = [...document.querySelectorAll(".thing")], asks = [...$("asks").children], see = $("r-see"), eyes = $("r-eyes"), head = $("r-head");
+  const homes = [104, 196, 288], tray = 545, floor = 508, hand = 76, low = floor - hand, high = 338, L = 176;
+  const at = homes.map(x => ({ x, y: floor })), grip = { x: 196, y: high, open: 1 };
+  let held = -1, plan = [], step = null, mine = false, seen = false, turn = 0, rest = 0;
+  /* Shoulder and hand are known, the elbow follows from two equal lengths */
+  const limb = (g, sx, sy, x, y, side, open) => {
+    const d = Math.min(Math.hypot(x - sx, y - sy), 2 * L - 1), a = Math.atan2(y - sy, x - sx) + side * Math.acos(d / 2 / L);
+    const ex = sx + L * Math.cos(a), ey = sy + L * Math.sin(a), line = `M${sx} ${sy}L${ex.toFixed(1)} ${ey.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`, s = 38 + 13 * open;
+    g.innerHTML = `<path class="f" d="M${x - s + 4} ${y + 34}V${y + 88}M${x + s - 4} ${y + 34}V${y + 88}M${x - s + 4} ${y + 34}H${x + s - 4}M${x} ${y}V${y + 34}"/><path class="o" d="${line}"/><path class="i" d="${line}"/><circle cx="${sx}" cy="${sy}" r="11"/><circle cx="${ex}" cy="${ey}" r="11"/><circle cx="${x}" cy="${y}" r="11"/>`;
+  };
+  const draw = target => {
+    limb($("r-arm"), 280, 262, grip.x, grip.y, 1, grip.open);
+    if (held >= 0) at[held] = { x: grip.x, y: grip.y + hand };
+    things.forEach((t, i) => t.setAttribute("transform", `translate(${at[i].x} ${at[i].y})`));
+    const look = clamp((grip.x - 380) / 25, -11, 11);
+    eyes.setAttribute("transform", `translate(${look} 7)`); head.setAttribute("transform", `translate(${look * .5} 0)`);
+    see.setAttribute("opacity", target >= 0 ? 1 : 0);
+    if (target >= 0) see.setAttribute("transform", `translate(${at[target].x} ${at[target].y})`);
+  };
+  const go = (i, x, y, open, ms, then) => ({ i, x, y, open, ms, then });
+  const take = i => [go(i, at[i].x, high, 1, 620), go(i, at[i].x, low, 1, 420), go(i, at[i].x, low, 0, 200, () => held = i), go(i, at[i].x, high, 0, 380)];
+  const put = (i, x) => [go(i, x, high, 0, 760), go(i, x, low, 0, 420), go(i, x, low, 1, 200, () => { held = -1; at[i] = { x, y: floor }; }), go(i, x, high, 1, 360)];
+  const served = () => at.findIndex((p, i) => p.x === tray && i !== held);
+  /* A new wish counts at once: whatever is in the hand or on the tray goes back first */
+  const ask = i => {
+    const back = served(), give = i !== back;
+    asks.forEach((b, k) => b.setAttribute("aria-pressed", give && k === i));
+    plan = grip.y > high + 9 ? [go(held, grip.x, high, held < 0 ? 1 : 0, 300)] : [];
+    if (held >= 0) plan.push(...put(held, held === i ? tray : homes[held]));
+    else if (back >= 0) plan.push(...take(back), ...put(back, homes[back]));
+    if (give && held !== i) plan.push(...take(i), ...put(i, tray));
+    step = null;
+  };
+  const run = now => {
+    if (!seen) { step = step && { ...step, from: { ...grip }, begun: 0 }; return; }
+    if (!step && plan.length) step = { ...plan.shift(), from: { ...grip }, begun: 0 };
+    if (step) {
+      step.begun ||= now;
+      const t = clamp((now - step.begun) / step.ms, 0, 1), e = t * t * (3 - 2 * t);
+      for (const k of ["x", "y", "open"]) grip[k] = step.from[k] + (step[k] - step.from[k]) * e;
+      draw(step.i);
+      if (t === 1) { step.then?.(); step = null; rest = now; }
+    } else { draw(-1); if (!mine && now - rest > 900) ask(turn++ % 3); }
+    requestAnimationFrame(run);
+  };
+  asks.forEach((b, i) => b.addEventListener("click", () => {
+    mine = true;
+    if (calm) { const on = served() !== i; at.forEach((p, k) => p.x = on && k === i ? tray : homes[k]); draw(-1); }
+    ask(i);
+    if (calm) asks.forEach((o, k) => o.setAttribute("aria-pressed", at[k].x === tray));
+  }));
+  limb($("r-rest"), 480, 262, 676, 432, -1, 0);
+  draw(-1);
+  if (!calm) new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(run); }, { threshold: .3 }).observe($("robot"));
 }
 
 /* The trackpad */
@@ -242,9 +306,23 @@ function play(link) {
   const src = link.href;
   if (film.src !== src) film.src = src;
   player.setAttribute("aria-label", link.dataset.film);
-  player.showModal(); film.play().catch(() => {});
+  player.showModal(); roll(); film.play().catch(() => {});
 }
 document.querySelectorAll("[data-film]").forEach(a => a.addEventListener("click", ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); play(a); }));
-player.addEventListener("close", () => film.pause());
+player.addEventListener("close", () => { film.pause(); roll(); });
 player.addEventListener("click", ev => { if (ev.target === player) player.close(); });
+
+/* The car film runs by itself and without sound while it is on the screen */
+const reel = $("reel"), hold = $("hold"), frame = reel.parentElement;
+let near = false, held = false;
+function roll() {
+  if (near && !held && !player.open) {
+    if (!reel.src) { reel.src = reel.dataset.src; reel.addEventListener("loadedmetadata", () => reel.currentTime = 1.1, { once: true }); }
+    reel.play().catch(() => {});
+  } else reel.pause();
+}
+if (!calm && !navigator.connection?.saveData) new IntersectionObserver(([e]) => { near = e.isIntersecting; roll(); }, { threshold: .35 }).observe(frame);
+reel.addEventListener("playing", () => { frame.classList.add("on", "run"); hold.hidden = false; });
+reel.addEventListener("pause", () => frame.classList.remove("run"));
+hold.addEventListener("click", () => { held = !held; hold.textContent = held ? tr("Pokračovat", "Resume") : tr("Pozastavit", "Pause"); roll(); });
 }
