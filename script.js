@@ -8,30 +8,35 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* Sprayed colour: dots get rarer with the distance from each spot.
    data-spots holds x, y, reach and strength, the first three as a share of the box. */
 const seeded = s => () => ((s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0) >>> 0) / 2 ** 32;
-function spray(cv) {
-  const box = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  if (!box.width) return;
-  cv.width = box.width * dpr; cv.height = box.height * dpr;
-  const c = cv.getContext("2d"), rnd = seeded(7), narrow = innerWidth <= 700;
+function spray(cv, w, h) {
+  const dpr = Math.min(2, devicePixelRatio || 1), c = cv.getContext("2d"), rnd = seeded(7), narrow = innerWidth <= 700;
+  cv.width = w * dpr; cv.height = h * dpr;
   c.scale(dpr, dpr);
   const [x, y, reach, power] = (narrow && cv.dataset.narrow || cv.dataset.spots).split(",").map(Number);
-  const r = reach * Math.max(box.width, box.height), n = Math.min(90000, r * r * .13 * power);
-  for (let i = 0; i < n; i++) {
-    const a = rnd() * 6.283, d = Math.abs(rnd() + rnd() + rnd() - 1.5) / 1.5 * r;
-    const px = x * box.width + Math.cos(a) * d, py = y * box.height + Math.sin(a) * d * .9;
-    if (px < 0 || py < 0 || px > box.width || py > box.height) continue;
-    const light = !cv.dataset.c && d < r * .5 && rnd() < .42, s = .7 + rnd() * 1.1;
-    c.globalAlpha = light ? .35 + rnd() * .4 : .35 + rnd() * .55;
-    c.fillStyle = light ? "#fff" : cv.dataset.c || "#2460ff";
-    c.fillRect(px, py, s, s);
-  }
+  const r = reach * Math.max(w, h), n = Math.min(90000, r * r * .13 * power), step = cv.drawn ? n : 4000, turn = cv.turn = {};
+  let i = 0;
+  const some = () => {
+    if (cv.turn !== turn) return;
+    for (const end = Math.min(n, i + step); i < end; i++) {
+      const a = rnd() * 6.283, d = Math.abs(rnd() + rnd() + rnd() - 1.5) / 1.5 * r;
+      const px = x * w + Math.cos(a) * d, py = y * h + Math.sin(a) * d * .9;
+      if (px < 0 || py < 0 || px > w || py > h) continue;
+      const light = !cv.dataset.c && d < r * .5 && rnd() < .42, s = .7 + rnd() * 1.1;
+      c.globalAlpha = light ? .35 + rnd() * .4 : .35 + rnd() * .55;
+      c.fillStyle = light ? "#fff" : cv.dataset.c || "#2460ff";
+      c.fillRect(px, py, s, s);
+    }
+    if (i < n) requestAnimationFrame(some); else cv.drawn = true;
+  };
+  some();
 }
-const sprays = [...document.querySelectorAll(".spray")];
-let width = 0, wait;
-const redraw = () => { if (innerWidth !== width) { width = innerWidth; sprays.forEach(spray); } };
-redraw();
-addEventListener("load", () => sprays.forEach(spray));
-addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
+/* Drawn a little in every frame, only near the screen, and again when the size changes */
+const sizes = new ResizeObserver(all => all.forEach(({ target: cv, contentRect: { width: w, height: h } }) => {
+  clearTimeout(cv.wait);
+  if (w && h) cv.turn ? cv.wait = setTimeout(spray, 150, cv, w, h) : spray(cv, w, h);
+}));
+const nearby = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { nearby.unobserve(e.target); sizes.observe(e.target); } }), { rootMargin: "600px" });
+document.querySelectorAll(".spray").forEach(cv => nearby.observe(cv));
 
 /* Links inside the page only scroll, the address stays clean */
 const jump = id => {
@@ -53,20 +58,36 @@ if (/^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints) {
   fit(); addEventListener("resize", fit);
 }
 
-/* The arrow drives the route once and draws it on the way */
+/* The arrow drives the route once and draws it on the way. The path has pathLength 1.
+   Its points are worked out here, asking the browser for them is slow on phones. */
 if (!calm) {
-  const route = $("route"), arrow = $("car-arrow"), len = route.getTotalLength(), time = 3800;
+  const route = $("route"), arrow = $("car-arrow"), time = 3800, n = 240;
+  const [x, y, ...c] = route.getAttribute("d").match(/-?\d+/g).map(Number), raw = [[x, y, 0]], points = [];
+  for (let i = 0; i < c.length; i += 6) {
+    const [px, py] = raw.at(-1);
+    for (let k = 1; k <= 40; k++) {
+      const t = k / 40, u = 1 - t, mix = (a, b, d, e) => u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * d + t * t * t * e;
+      const qx = mix(px, c[i], c[i + 2], c[i + 4]), qy = mix(py, c[i + 1], c[i + 3], c[i + 5]), [lx, ly, l] = raw.at(-1);
+      raw.push([qx, qy, l + Math.hypot(qx - lx, qy - ly)]);
+    }
+  }
+  for (let i = 0, k = 1; i <= n; i++) {
+    const at = i / n * raw.at(-1)[2];
+    while (k < raw.length - 1 && raw[k][2] < at) k++;
+    const [ax, ay, a] = raw[k - 1], [bx, by, b] = raw[k], v = (at - a) / (b - a);
+    points.push([ax + (bx - ax) * v, ay + (by - ay) * v]);
+  }
+  const spot = at => { const v = clamp(at, 0, 1) * n, i = Math.min(n - 1, Math.floor(v)), [ax, ay] = points[i], [bx, by] = points[i + 1]; return [ax + (bx - ax) * (v - i), ay + (by - ay) * (v - i)]; };
+  route.style.strokeDasharray = 1;
   let start;
-  route.style.strokeDasharray = len;
   const drive = now => {
     start ??= now;
-    const t = Math.min(1, (now - start) / time), e = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, at = e * len;
-    const p = route.getPointAtLength(at), q = route.getPointAtLength(Math.max(0, at - 6)), f = route.getPointAtLength(Math.min(len, at + 6));
-    route.style.strokeDashoffset = len - at;
-    arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${Math.atan2(f.y - q.y, f.x - q.x) * 57.296})`);
+    const t = Math.min(1, (now - start) / time), at = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, p = spot(at), q = spot(at - 1 / n), f = spot(at + 1 / n);
+    route.style.strokeDashoffset = 1 - at;
+    arrow.setAttribute("transform", `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(Math.atan2(f[1] - q[1], f[0] - q[0]) * 57.296).toFixed(1)})`);
     if (t < 1) requestAnimationFrame(drive); else route.style.strokeDasharray = "";
   };
-  requestAnimationFrame(drive);
+  drive(performance.now());
 }
 
 /* The robot passes what you ask for. Its 3D model loads only when someone comes near. */
@@ -271,11 +292,13 @@ player.addEventListener("close", () => { film.pause(); rollAll(); });
 player.addEventListener("click", ev => { if (ev.target === player) player.close(); });
 
 /* Films run by themselves and without sound while they are on the screen */
+const format = [["-av1.mp4", 'video/mp4; codecs="av01.0.08M.10"'], ["-hevc.mp4", 'video/mp4; codecs="hvc1.1.6.L93.B0"'], [".mp4"]].find(([, type]) => !type || film.canPlayType(type) === "probably")[0];
 const reels = [...document.querySelectorAll(".poster")].map(frame => {
   const reel = frame.querySelector("video"), hold = frame.nextElementSibling.querySelector(".hold"), from = +reel.dataset.from || 0;
   let near = false, held = false;
-  const load = () => { if (reel.src) return; reel.preload = "auto"; reel.src = reel.dataset.src; if (from) reel.addEventListener("loadedmetadata", () => reel.currentTime = from, { once: true }); };
+  const load = () => { if (reel.src) return; reel.preload = "auto"; reel.src = reel.dataset.src + format; if (from) reel.addEventListener("loadedmetadata", () => reel.currentTime = from, { once: true }); };
   const roll = () => { if (near && !held && !player.open) { load(); reel.play().catch(() => {}); } else reel.pause(); };
+  reel.addEventListener("error", () => { if (reel.src && !reel.src.endsWith("quiet.mp4")) { reel.src = reel.dataset.src + ".mp4"; roll(); } });
   reel.addEventListener("playing", () => { frame.classList.add("on", "run"); hold.hidden = false; });
   reel.addEventListener("pause", () => frame.classList.remove("run"));
   hold.addEventListener("click", () => { held = !held; hold.textContent = held ? tr("Pokračovat", "Resume") : tr("Pozastavit", "Pause"); roll(); });

@@ -1,16 +1,17 @@
 /* San Francisco on Apple devices, Inter everywhere else */
-@font-face{font-family:Inter;src:url(fonts/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
-@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:Near;src:local("Arial"),local("Roboto");size-adjust:107.060%;ascent-override:90.490%;descent-override:22.560%;line-gap-override:0%}
 
 :root{color-scheme:light;--blue:#2460ff;--text-blue:#1a4fe0;--ink:#0d1015;--mute:#5d6470;--sky:#c4d6fb;--pale:#eef2fb;--hair:#0d10151f;
 --m:clamp(8px,1.200vw,18px);--g:clamp(8px,1vw,16px);--p:clamp(20px,4vw,64px);--r:clamp(24px,2.500vw,40px)}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 html.low{scroll-padding-top:118px}.low header{top:46px}
-body{background:var(--blue);color:var(--ink);font:400 17px/1.500 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.010em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--blue);color:var(--ink);font:400 17px/1.500 -apple-system,BlinkMacSystemFont,Inter,Near,system-ui,sans-serif;letter-spacing:-.010em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img,svg,video{display:block;max-width:100%}
-img{height:auto}
+img{height:auto}picture{display:contents}
 [hidden]{display:none!important}
 h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.060;text-wrap:balance}
 h2{font-size:clamp(34px,4.700vw,68px)}
@@ -91,7 +92,7 @@ h1 span{display:block;color:var(--blue);width:max-content}
 .try{margin:clamp(40px,5vw,80px) 0 20px;font-size:clamp(18px,1.500vw,21px);font-weight:500;text-wrap:balance}
 .brink .foot{margin-top:28px;text-wrap:balance}
 .pad{position:relative;width:100%;max-width:1180px;user-select:none;-webkit-user-select:none;container-type:inline-size;text-align:left}
-.pad>img{width:100%}
+.pad img{width:100%}
 .keys{position:absolute;left:4%;right:4%;top:0;height:9%;background:radial-gradient(60% 130% at 50% 0,#dff3ff,#7fdcf0aa 60%,transparent);mix-blend-mode:color-dodge;opacity:.120;pointer-events:none}
 .area{position:absolute;left:19.700%;top:15.200%;width:60.650%;height:80.600%}
 .edge{position:absolute;touch-action:none;cursor:grab;border-radius:8px;outline-offset:-3px}
@@ -151,7 +152,7 @@ h1 span{display:block;color:var(--blue);width:max-content}
 .seg-ctl button{min-height:44px;padding:0 clamp(13px,1.900vw,28px);border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;transition:background .2s}
 .seg-ctl button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #0d101529}
 .wide{border-radius:clamp(16px,1.800vw,28px);overflow:hidden;background:#111317}
-.wide img{width:100%}.wide img:not([hidden]){animation:in .35s}
+.wide img{width:100%}.wide picture:not([hidden]) img{animation:in .35s}
 @keyframes in{from{opacity:0}}
 .car h3{font-size:clamp(24px,2.200vw,33px);margin:clamp(40px,4.600vw,72px) 0 22px}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 44px}
