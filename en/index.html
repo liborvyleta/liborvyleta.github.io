@@ -26,9 +26,9 @@
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../images/touch-icon.png">
 <link rel="preload" as="image" href="../images/libor.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="../style.css?v=026e6abe">
+<link rel="stylesheet" href="../style.css?v=c913f2d6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/en/#page","url":"https://liborvyleta.dev/en/","name":"Libor Výleta","inLanguage":"en","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Tomas Bata University in Zlín","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/en/#page","url":"https://liborvyleta.dev/en/","name":"Libor Výleta","inLanguage":"en","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Tomas Bata University in Zlín","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]},{"@type":"VideoObject","name":"A car that learns to drive itself","description":"A neural network drives a car in the CARLA simulator while a separate safety layer watches the surroundings. A film about the master's thesis by Libor Výleta.","thumbnailUrl":"https://liborvyleta.dev/images/car-poster.webp","contentUrl":"https://liborvyleta.dev/video/car-en.mp4","uploadDate":"2026-12-23T20:00:00+01:00","duration":"PT40S","inLanguage":"en","creator":{"@id":"https://liborvyleta.dev/#libor"}}]}
 </script>
 </head>
 <body>
@@ -118,9 +118,14 @@
 <section class="car tile" id="car" aria-labelledby="c-h">
   <p class="kind">Master's thesis</p>
   <h2 id="c-h">A car that learns to drive itself.</h2>
-  <p class="big">A neural network learns to drive in the CARLA simulator by copying an expert driver. A second network watches for cars, people, traffic lights and signs. When the first one doesn't react, a safety layer slows the car down or stops it.</p>
+  <p class="big">In the CARLA simulator, a neural network drives the car. It learned by copying an automatic driver in several virtual cities. A separate safety layer runs next to it: it watches the surroundings and can slow the car down or stop it.</p>
+  <a class="poster" href="../video/car-en.mp4" data-film="Film about the self-driving car">
+    <img src="../images/car-poster.webp" width="1920" height="820" loading="lazy" alt="View from the car in the simulator, a road between corn fields">
+    <span><i><svg viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg></i> Watch the film <small>0:40</small></span>
+  </a>
+  <h3>Three moments from the test drives</h3>
   <div class="seg-ctl" id="moments" role="group" aria-label="Moments on the road">
-    <button aria-pressed="true">Stop sign</button><button aria-pressed="false">Red light</button><button aria-pressed="false">Person on the road</button>
+    <button aria-pressed="true">Stop sign</button><button aria-pressed="false">Red light</button><button aria-pressed="false">Person</button>
   </div>
   <figure class="wide" id="drive">
     <img src="../images/drive-1-en.webp" width="1920" height="780" loading="lazy" alt="The car has spotted a stop sign and is stopping, and a map shows the planned left turn">
@@ -130,12 +135,19 @@
   <h3>How the car decided at that moment</h3>
   <div class="flow" id="flow" aria-live="polite">
     <div class="n a"><b>What the car knows</b><span>Camera image, speed and the planned route</span><em>Doing 7 km/h, turning left in 10 m</em></div>
-    <div class="n b"><b>Driving network</b><span>Learned by copying an expert driver</span><em>Told to turn left</em></div>
+    <div class="n b"><b>Driving network</b><span>Learned by copying an automatic driver</span><em>Told to turn left</em></div>
     <div class="n c"><b>Object detector</b><span>Looks for cars, people, lights and signs</span><em>Sees a stop sign</em></div>
-    <div class="n d"><b>Safety layer</b><span>Steps in when the driving network doesn't react</span><em>Stopping, 2.3 m to go</em></div>
+    <div class="n d"><b>Safety layer</b><span>Eases off or brakes, following fixed rules</span><em>Stopping, 2.3 m to go</em></div>
     <div class="n e"><b>Result</b><span>Steering, throttle and brake</span><em>The car rolls up to the sign</em></div>
   </div>
-  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The pictures and values are real, from my test drives in the CARLA simulator.</p>
+  <h3>What it is made of</h3>
+  <dl class="parts">
+    <div><dt>Driving</dt><dd>The network follows the CILRS architecture, with a ResNet-34 pre-trained on ImageNet reading the image. From the image, the speed and the navigation command, it sets the steering, throttle and brake.</dd></div>
+    <div><dt>Seeing</dt><dd>I fine-tuned the YOLO11s detector on images from the simulator. In the front and side cameras it finds cars, people, traffic lights and signs, and estimates how far away they are.</dd></div>
+    <div><dt>Safety</dt><dd>Fixed rules that can be read and checked. It may only ease off or brake. It never steers and never speeds up.</dd></div>
+    <div><dt>Limits</dt><dd>The car drives only in the simulator and has never been on a real road. It gets its position and the map straight from the simulator.</dd></div>
+  </dl>
+  <p class="foot">The thesis is still in progress. I'm measuring whether the safety layer makes the car safer. The film, pictures and values come from my test drives in the CARLA simulator.</p>
 </section>
 
 <section class="brink tile" id="brinkpad" aria-labelledby="b-h">
@@ -145,7 +157,7 @@
   <p class="big">Slide along an edge to change the volume, brightness or keyboard light, or to open an app. Press a corner to mute your microphone in any call.</p>
   <div class="btns">
     <a class="btn" href="https://github.com/liborvyleta/Brinkpad/releases/latest/download/Brinkpad.dmg">Download for Mac</a>
-    <a class="btn line" id="film" href="../video/brinkpad.mp4"><svg class="ar" viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg> Watch the film</a>
+    <a class="btn line" id="film" data-film="Brinkpad film" href="../video/brinkpad.mp4"><svg class="ar" viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg> Watch the film</a>
   </div>
 
   <p class="try">Try it. Slide along an edge or press a corner.</p>
@@ -266,8 +278,8 @@
   <p class="end">Libor Výleta, Dubňany, Czechia. This site has no cookies and no tracking.</p>
 </footer>
 
-<dialog id="player" aria-label="Brinkpad film"><video controls playsinline preload="none" src="../video/brinkpad.mp4"></video><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="player" aria-label="Video"><video controls playsinline preload="none"></video><form method="dialog"><button>Close</button></form></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-<script src="../script.js?v=32eb0533"></script>
+<script src="../script.js?v=f59704ee"></script>
 </body>
 </html>

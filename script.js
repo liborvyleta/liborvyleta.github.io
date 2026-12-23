@@ -103,7 +103,7 @@ function choose(i) {
   tiles.forEach((t, k) => t.classList.toggle("f", k === pick));
 }
 function say(text, icon) { light(""); seg.style.display = "none"; hudText.textContent = text; hudIcon.innerHTML = icon; }
-function open() { const to = go[pick][3]; if (to === "film") play(); else if (to[0] === "#") jump(to.slice(1)); else location.href = to; }
+function open() { const to = go[pick][3]; if (to === "film") play($("film")); else if (to[0] === "#") jump(to.slice(1)); else location.href = to; }
 function touch(x, y) { finger.style.transform = `translate(${x}px,${y}px)`; finger.classList.add("show"); }
 
 /* A slide moves the level by how far the finger went, as in the app */
@@ -236,10 +236,15 @@ tabs.forEach((b, i) => b.addEventListener("click", () => {
   });
 }
 
-/* The film opens over the page */
+/* Films open over the page */
 const player = $("player"), film = player.querySelector("video");
-function play() { player.showModal(); film.play().catch(() => {}); }
-$("film").addEventListener("click", ev => { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); play(); });
+function play(link) {
+  const src = link.href;
+  if (film.src !== src) film.src = src;
+  player.setAttribute("aria-label", link.dataset.film);
+  player.showModal(); film.play().catch(() => {});
+}
+document.querySelectorAll("[data-film]").forEach(a => a.addEventListener("click", ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); play(a); }));
 player.addEventListener("close", () => film.pause());
 player.addEventListener("click", ev => { if (ev.target === player) player.close(); });
 }

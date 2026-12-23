@@ -26,9 +26,9 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/touch-icon.png">
 <link rel="preload" as="image" href="images/libor.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=026e6abe">
+<link rel="stylesheet" href="style.css?v=c913f2d6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/#page","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":"cs","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Univerzita Tomáše Bati ve Zlíně","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liborvyleta.dev/#web","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":["cs","en"],"publisher":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"ProfilePage","@id":"https://liborvyleta.dev/#page","url":"https://liborvyleta.dev/","name":"Libor Výleta","inLanguage":"cs","isPartOf":{"@id":"https://liborvyleta.dev/#web"},"mainEntity":{"@id":"https://liborvyleta.dev/#libor"}},{"@type":"Person","@id":"https://liborvyleta.dev/#libor","name":"Libor Výleta","alternateName":"Libor Vyleta","givenName":"Libor","familyName":"Výleta","url":"https://liborvyleta.dev/","image":"https://liborvyleta.dev/images/share-en.png","jobTitle":"Robotics Software Engineer","worksFor":{"@type":"Organization","name":"Blogic","url":"https://www.blogic.cz"},"affiliation":{"@type":"CollegeOrUniversity","name":"Univerzita Tomáše Bati ve Zlíně","url":"https://www.utb.cz"},"address":{"@type":"PostalAddress","addressLocality":"Dubňany","addressCountry":"CZ"},"knowsAbout":["Humanoid robotics","Machine learning","Imitation learning","Autonomous driving","Computer vision","NVIDIA Isaac Sim","CARLA simulator","PyTorch","Swift","SwiftUI","openHAB"],"sameAs":["https://github.com/liborvyleta","https://www.linkedin.com/in/libor-vyleta/"]},{"@type":"VideoObject","name":"Auto, které se učí řídit samo","description":"Neuronová síť řídí auto v simulátoru CARLA a samostatná pojistka hlídá okolí. Film k diplomové práci Libora Výlety.","thumbnailUrl":"https://liborvyleta.dev/images/car-poster.webp","contentUrl":"https://liborvyleta.dev/video/car-cs.mp4","uploadDate":"2026-12-23T20:00:00+01:00","duration":"PT40S","inLanguage":"cs","creator":{"@id":"https://liborvyleta.dev/#libor"}}]}
 </script>
 </head>
 <body>
@@ -118,7 +118,12 @@
 <section class="car tile" id="car" aria-labelledby="c-h">
   <p class="kind">Diplomová práce</p>
   <h2 id="c-h">Auto, které se učí řídit samo.</h2>
-  <p class="big">Neuronová síť se učí řídit v simulátoru CARLA tím, že napodobuje expertního řidiče. Druhá síť hlídá auta, lidi, semafory a značky. Když ta první nezareaguje, bezpečnostní vrstva auto zpomalí nebo zastaví.</p>
+  <p class="big">V simulátoru CARLA řídí auto neuronová síť. Naučila se to napodobováním automatického řidiče, který jezdil v několika virtuálních městech. Vedle ní běží samostatná pojistka: hlídá okolí a umí auto zpomalit nebo zastavit.</p>
+  <a class="poster" href="video/car-cs.mp4" data-film="Film o autonomním autě">
+    <img src="images/car-poster.webp" width="1920" height="820" loading="lazy" alt="Pohled z auta v simulátoru na silnici mezi kukuřičnými poli">
+    <span><i><svg viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg></i> Přehrát film <small>0:40</small></span>
+  </a>
+  <h3>Tři situace z testovacích jízd</h3>
   <div class="seg-ctl" id="moments" role="group" aria-label="Situace na silnici">
     <button aria-pressed="true">Stopka</button><button aria-pressed="false">Červená</button><button aria-pressed="false">Člověk na silnici</button>
   </div>
@@ -130,12 +135,19 @@
   <h3>Jak se auto v tu chvíli rozhodlo</h3>
   <div class="flow" id="flow" aria-live="polite">
     <div class="n a"><b>Co auto ví</b><span>Obraz z kamery, rychlost a naplánovaná trasa</span><em>Jede 7 km/h, za 10 m odbočuje vlevo</em></div>
-    <div class="n b"><b>Řídicí síť</b><span>Učila se napodobováním expertního řidiče</span><em>Dostává pokyn odbočit vlevo</em></div>
+    <div class="n b"><b>Řídicí síť</b><span>Učila se napodobováním automatického řidiče</span><em>Dostává pokyn odbočit vlevo</em></div>
     <div class="n c"><b>Detektor objektů</b><span>Hledá auta, lidi, semafory a značky</span><em>Vidí stopku</em></div>
-    <div class="n d"><b>Bezpečnostní vrstva</b><span>Zasáhne, když řídicí síť nereaguje</span><em>Zastavuje, zbývá 2,3 m</em></div>
+    <div class="n d"><b>Pojistka</b><span>Podle pravidel ubere plyn nebo zabrzdí</span><em>Zastavuje, zbývá 2,3 m</em></div>
     <div class="n e"><b>Výsledek</b><span>Volant, plyn a brzda</span><em>Auto dojíždí ke stopce</em></div>
   </div>
-  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky bezpečnostní vrstvě bezpečnější. Snímky i údaje jsou skutečné, z mých testovacích jízd v simulátoru CARLA.</p>
+  <h3>Z čeho se skládá</h3>
+  <dl class="parts">
+    <div><dt>Řízení</dt><dd>Síť vychází z architektury CILRS a obraz v ní zpracovává ResNet-34, předem naučená na databázi ImageNet. Z obrazu, rychlosti a pokynu navigace určuje volant, plyn a brzdu.</dd></div>
+    <div><dt>Vidění</dt><dd>Detektor YOLO11s jsem doučil na snímcích ze simulátoru. V přední a bočních kamerách hledá auta, lidi, semafory a značky a odhaduje, jak jsou daleko.</dd></div>
+    <div><dt>Pojistka</dt><dd>Pevná pravidla, která se dají přečíst a ověřit. Smí jen ubrat plyn nebo zabrzdit. Nikdy nezatáčí a nikdy nepřidává.</dd></div>
+    <div><dt>Omezení</dt><dd>Auto jezdí jen v simulátoru, na skutečné silnici nebylo. Svou polohu a mapu dostává přímo od simulátoru.</dd></div>
+  </dl>
+  <p class="foot">Práce ještě není hotová, teď měřím, jestli je jízda díky pojistce bezpečnější. Film, snímky i údaje jsou z mých testovacích jízd v simulátoru CARLA.</p>
 </section>
 
 <section class="brink tile" id="brinkpad" aria-labelledby="b-h">
@@ -145,7 +157,7 @@
   <p class="big">Přejetím po okraji změníte hlasitost, jas i podsvícení klávesnice, nebo otevřete aplikaci. Stiskem rohu si vypnete mikrofon v jakémkoli hovoru.</p>
   <div class="btns">
     <a class="btn" href="https://github.com/liborvyleta/Brinkpad/releases/latest/download/Brinkpad.dmg">Stáhnout pro Mac</a>
-    <a class="btn line" id="film" href="video/brinkpad.mp4"><svg class="ar" viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg> Přehrát video</a>
+    <a class="btn line" id="film" data-film="Video o Brinkpadu" href="video/brinkpad.mp4"><svg class="ar" viewBox="0 0 16 16"><path d="M4 2.500v11l9.500-5.500Z" fill="currentColor"/></svg> Přehrát video</a>
   </div>
 
   <p class="try">Vyzkoušejte si ho. Přejeďte po okraji nebo stiskněte roh.</p>
@@ -266,8 +278,8 @@
   <p class="end">Libor Výleta, Dubňany. Tento web nepoužívá cookies a nikoho nesleduje.</p>
 </footer>
 
-<dialog id="player" aria-label="Video o Brinkpadu"><video controls playsinline preload="none" src="video/brinkpad.mp4"></video><form method="dialog"><button>Zavřít</button></form></dialog>
+<dialog id="player" aria-label="Video"><video controls playsinline preload="none"></video><form method="dialog"><button>Zavřít</button></form></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-<script src="script.js?v=32eb0533"></script>
+<script src="script.js?v=f59704ee"></script>
 </body>
 </html>
