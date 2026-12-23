@@ -184,6 +184,7 @@ dialog button{position:absolute;right:12px;top:12px;min-height:44px;padding:0 18
 nav{display:none}header{width:auto;gap:10px}
 .cards,.term,.pair{grid-template-columns:minmax(0,1fr)}.card{min-height:0}
 .txt{padding:clamp(44px,5.600vw,92px) var(--p) 0}
+.lead{max-width:min(35em,calc(100% - 130px))}
 .flow{grid-template-columns:1fr 1fr;gap:38px 12px}
 .a{grid-area:1/1/2/3}.b{grid-area:2/1}.c{grid-area:2/2}.d{grid-area:3/1/4/3}.e{grid-area:4/1/5/3}
 .n:not(.a)::before{left:50%;top:-27px;transform:translateX(-50%) rotate(135deg)}
@@ -194,7 +195,7 @@ nav{display:none}header{width:auto;gap:10px}
 h1{font-size:clamp(48px,16.500vw,112px)}
 .hero{order:1;padding-bottom:calc(var(--p) + 80vw)}
 .me{order:2;position:relative;right:auto;top:auto;width:96%;margin:-84vw auto 0}
-.hi{order:3;border-top:0;padding-top:20px;padding-bottom:36px}.lead{margin-top:20px}
+.hi{order:3;border-top:0;padding-top:20px;padding-bottom:36px}.lead{margin-top:20px;max-width:none}
 .g1{background:radial-gradient(ellipse 100% 46% at 90% 78%,#2460ffd9,#2460ff80 40%,#2460ff26 70%,transparent 92%)}
 .seal{display:none}
 .seg-ctl button{font-size:15.500px;padding-inline:12px}
