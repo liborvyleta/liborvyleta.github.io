@@ -137,6 +137,11 @@ h1 span{display:block;color:var(--blue);width:max-content}
 #asks [aria-pressed=true]{background:var(--ink);color:#fff}
 .robo .parts{grid-template-columns:repeat(3,minmax(0,1fr))}.robo .parts div{border-color:#ffffff4d}.robo .parts dd{color:#fff}
 .robo .foot{margin-top:28px}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.600fr);gap:clamp(24px,3.200vw,56px);align-items:center;margin-top:clamp(40px,5vw,80px);padding:clamp(24px,3.200vw,56px);border-radius:clamp(20px,2.200vw,34px);background:#fff;color:var(--ink)}
+.look .icon{width:clamp(72px,6vw,92px);margin-left:-8px}.look .kind{color:var(--ink);margin:12px 0 6px}
+.look h3{font-size:clamp(29px,2.900vw,44px)}.look .big{font-size:clamp(17px,1.350vw,20px);line-height:1.500;color:#4b5261}
+.look .btns{margin-top:26px}.look .poster{margin-top:0;background:#1f6bd6}.look .reel-b{margin-top:16px}
+.robo .look .foot{grid-column:1/-1;margin:0;max-width:64em;color:var(--mute)}.look :focus-visible{outline-color:var(--blue)!important}
 
 /* car */
 .car{background:#f5f5f7;padding:clamp(44px,5.600vw,92px) var(--p) clamp(34px,3.800vw,60px)}
@@ -238,7 +243,7 @@ dialog button{position:absolute;right:12px;top:12px;min-height:44px;padding:0 18
 @media(max-width:1180px){nav a{padding-inline:10px;font-size:15px}nav{margin-inline:8px}}
 @media(max-width:1020px){
 nav{display:none}header{width:auto;gap:10px}
-.parts,.robo .parts{grid-template-columns:1fr 1fr}.r-top{grid-template-columns:minmax(0,1fr)}.bot{width:100%;max-width:640px;margin-inline:auto}.term,.pair{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:1fr 1fr}.card{min-height:0}
+.parts,.robo .parts{grid-template-columns:1fr 1fr}.r-top,.look{grid-template-columns:minmax(0,1fr)}.bot{width:100%;max-width:640px;margin-inline:auto}.term,.pair{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:1fr 1fr}.card{min-height:0}
 .txt{padding:clamp(44px,5.600vw,92px) var(--p) 0}
 .flow{grid-template-columns:1fr 1fr;gap:38px 12px}
 .a{grid-area:1/1/2/3}.b{grid-area:2/1}.c{grid-area:2/2}.d{grid-area:3/1/4/3}.e{grid-area:4/1/5/3}
@@ -249,6 +254,7 @@ nav{display:none}header{width:auto;gap:10px}
 .bot{width:calc(100% + var(--p)*2);margin-inline:calc(var(--p)*-1)}
 .cards,.bento,.game,.eye,.parts,.robo .parts{grid-template-columns:minmax(0,1fr)}
 .poster{margin-inline:calc(var(--p)*-1);border-radius:0}.brink .poster{width:calc(100% + var(--p)*2);max-width:none}
+.look{margin-inline:calc(var(--p)*-1 + 8px);padding-inline:calc(var(--p) - 8px)}.look .poster{margin-inline:calc(8px - var(--p))}
 .phones{padding-inline:0}.phones img{width:190%;max-width:none;margin-left:-45%}
 #board{width:calc(100% + var(--p));margin-inline:calc(var(--p)/-2)}
 .top{display:flex;flex-direction:column}
