@@ -2,8 +2,65 @@
 {
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cs = document.documentElement.lang === "cs", tr = (a, b) => cs ? a : b;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* Both languages are plain pages with the same layout. A click on the other one swaps the words in place,
+   so the films, the robot and a game of darts go on and the page stays where it was.
+   If anything doesn't fit, the link opens the other page as usual. */
+const page = document.documentElement, first = page.lang, reword = [];
+let cs = first === "cs";
+const tr = (a, b) => cs ? a : b;
+{
+  const parts = "title, meta[name=description], link[rel=canonical], body", langs = document.querySelector(".lang");
+  const all = doc => [...doc.querySelectorAll(parts)], kids = n => [...n.childNodes].filter(c => c.nodeType === 1 || c.nodeType === 3 && c.data.trim());
+  const alike = (a, b) => a.length === b.length && a.every((n, i) => n.nodeName === b[i].nodeName);
+  // A copy from before the script changes anything, in a document that loads nothing
+  const still = document.implementation.createHTMLDocument(""), old = all(document).map(n => still.importNode(n, true)), words = [];
+  const match = (n, a, b) => {
+    if (a.isEqualNode(b)) return;
+    if (b.nodeType === 3) { words.push([n, "data", a.data, b.data]); return; }
+    const now = b.getAttributeNames().filter(k => a.getAttribute(k) !== b.getAttribute(k)), was = kids(a), next = kids(b);
+    if (b.localName === "script" && now.length) throw Error("a newer page");
+    for (const k of now) words.push([n, "@" + k, a.getAttribute(k) ?? "", b.getAttribute(k)]);
+    if (alike(was, next)) {
+      if (was.every((c, i) => c.isEqualNode(next[i]))) return;
+      const live = kids(n);
+      if (!alike(live, next)) throw Error("changed since");
+      next.forEach((c, i) => match(live[i], was[i], c));
+    }
+    else if (b.querySelector("[id], [data-film], button, canvas, img, script")) throw Error("another layout");
+    else words.push([n, "innerHTML", a.innerHTML, b.innerHTML]);
+  };
+  let other;
+  const load = () => other ??= fetch(langs.querySelector("a").href).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(text => {
+    const doc = new DOMParser().parseFromString(text, "text/html"), next = all(doc);
+    if (!alike(old, next)) throw Error("another layout");
+    all(document).forEach((n, i) => match(n, old[i], next[i]));
+    words.push([page, "@lang", first, doc.documentElement.lang]);
+  });
+  const swap = to => {
+    // What is at the top of the screen stays there, although the texts differ in length
+    const mark = scrollY > 0 && [...document.querySelectorAll("main h2, main h3, main p, main dt, main figure, main .poster, .pad, footer")].find(e => e.getBoundingClientRect().bottom > 90);
+    const y = mark && mark.getBoundingClientRect().top, side = to.hreflang === first ? 2 : 3, href = to.href;
+    for (const word of words) word[1][0] === "@" ? word[0].setAttribute(word[1].slice(1), word[side]) : word[0][word[1]] = word[side];
+    cs = page.lang === "cs";
+    history.replaceState(null, "", href);
+    reword.forEach(f => f());
+    if (mark) scrollBy({ top: mark.getBoundingClientRect().top - y, behavior: "instant" });
+    langs.querySelector("a").focus({ preventScroll: true });
+  };
+  for (const kind of ["pointerenter", "touchstart", "focusin"]) langs.addEventListener(kind, () => load().catch(() => {}), { passive: true });
+  langs.addEventListener("click", async ev => {
+    const to = ev.target.closest("a");
+    // A page translated by the browser has its words somewhere else
+    if (!to || ev.metaKey || ev.ctrlKey || ev.shiftKey || /translated/.test(page.className)) return;
+    ev.preventDefault();
+    try { await load(); } catch { location.href = to.href; return; }
+    if (!to.isConnected) return;
+    if (calm || !document.startViewTransition) swap(to);
+    else document.startViewTransition(() => { if (to.isConnected) swap(to); }).ready.catch(() => {});
+  });
+}
 
 /* Sprayed colour: dots get rarer with the distance from each spot.
    data-spots holds x, y, reach and strength, the first three as a share of the box. */
@@ -115,25 +172,25 @@ const icons = {
   left: '<circle cx="12" cy="12" r="3.800"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M6 18l1.400-1.400M16.600 7.400 18 6"/>',
   top: '<path d="M7 18a5 5 0 0 1 10 0M12 8V6M5.500 11 4 9.500M18.500 11 20 9.500M3 18h1M20 18h1"/>'
 };
-const calls = tr([["Mikrofon zapnutý", "Mikrofon vypnutý"], ["Kamera zapnutá", "Kamera vypnutá"], ["Ruka dole", "Ruka zvednutá"], ["Pozadí ostré", "Pozadí rozmazané"]],
+const calls = () => tr([["Mikrofon zapnutý", "Mikrofon vypnutý"], ["Kamera zapnutá", "Kamera vypnutá"], ["Ruka dole", "Ruka zvednutá"], ["Pozadí ostré", "Pozadí rozmazané"]],
   [["Microphone on", "Microphone off"], ["Camera on", "Camera off"], ["Hand down", "Hand raised"], ["Background clear", "Background blurred"]]);
 const go = [
-  [tr("Stáhnout Brinkpad", "Download Brinkpad"), "#2b6470", '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', "https://github.com/liborvyleta/Brinkpad/releases/latest"],
-  [tr("Video", "Film"), "#e0304f", '<path d="M8 5.500v13l11-6.500Z"/>', "film"],
-  [tr("Autonomní auto", "Self-driving car"), "#2460ff", '<path d="M4 16v-3.500l2.200-5.500h11.600L20 12.500V16ZM4 12.500h16M7 16v2.500M17 16v2.500"/>', "#car"],
-  ["Termínovník", "#5b4fe0", '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M9 3.500v4M15 3.500v4"/>', "#terminovnik"],
-  ["GitHub", "#22272e", '<path d="M9 8 5 12l4 4M15 8l4 4-4 4"/>', "https://github.com/liborvyleta"],
-  ["LinkedIn", "#0a66c2", '<path d="M7 10.500V18M7 6.500v.100M11.500 18v-7.500M11.500 14c0-4.500 6-4.500 6 0v4"/>', "https://www.linkedin.com/in/libor-vyleta/"]
+  [() => tr("Stáhnout Brinkpad", "Download Brinkpad"), "#2b6470", '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', "https://github.com/liborvyleta/Brinkpad/releases/latest"],
+  [() => tr("Video", "Film"), "#e0304f", '<path d="M8 5.500v13l11-6.500Z"/>', "film"],
+  [() => tr("Autonomní auto", "Self-driving car"), "#2460ff", '<path d="M4 16v-3.500l2.200-5.500h11.600L20 12.500V16ZM4 12.500h16M7 16v2.500M17 16v2.500"/>', "#car"],
+  [() => "Termínovník", "#5b4fe0", '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M9 3.500v4M15 3.500v4"/>', "#terminovnik"],
+  [() => "GitHub", "#22272e", '<path d="M9 8 5 12l4 4M15 8l4 4-4 4"/>', "https://github.com/liborvyleta"],
+  [() => "LinkedIn", "#0a66c2", '<path d="M7 10.500V18M7 6.500v.100M11.500 18v-7.500M11.500 14c0-4.500 6-4.500 6 0v4"/>', "https://www.linkedin.com/in/libor-vyleta/"]
 ];
 seg.innerHTML = "<i></i>".repeat(16);
 $("strip-i").innerHTML = go.map(g => `<i style="--c:${g[1]}"><svg viewBox="0 0 24 24">${g[2]}</svg></i>`).join("");
 const tiles = [...$("strip-i").children];
-let pick = 0;
+let pick = 0, called;
 
 function light(name) { for (const k in edges) edges[k].classList.toggle("on", k === name); pad.classList.toggle("apps", name === "bottom"); }
 function show(name) {
   light(name);
-  hudIcon.style.display = ""; seg.style.display = ""; hudText.textContent = "";
+  hudIcon.style.display = ""; seg.style.display = ""; hudText.textContent = ""; called = null;
   hudIcon.innerHTML = icons[name];
   [...seg.children].forEach((s, i) => s.classList.toggle("f", i < level[name]));
   edges[name].setAttribute("aria-valuenow", level[name]);
@@ -142,10 +199,11 @@ function show(name) {
 }
 function choose(i) {
   light("bottom"); pick = clamp(i, 0, go.length - 1);
-  $("strip-t").textContent = go[pick][0];
+  $("strip-t").textContent = go[pick][0]();
   tiles.forEach((t, k) => t.classList.toggle("f", k === pick));
 }
-function say(text, icon) { light(""); seg.style.display = "none"; hudText.textContent = text; hudIcon.innerHTML = icon; }
+function say(corner, on, icon) { light(""); called = [corner, on]; seg.style.display = "none"; hudText.textContent = calls()[corner][on]; hudIcon.innerHTML = icon; }
+reword.push(() => { if (called) hudText.textContent = calls()[called[0]][called[1]]; if ($("strip-t").textContent) $("strip-t").textContent = go[pick][0](); });
 function open() { const to = go[pick][3]; if (to === "film") play($("film")); else if (to[0] === "#") jump(to.slice(1)); else location.href = to; }
 function touch(x, y) { finger.style.transform = `translate(${x}px,${y}px)`; finger.classList.add("show"); }
 
@@ -183,7 +241,7 @@ for (const [name, el] of Object.entries(edges)) {
 pad.querySelectorAll(".corner").forEach(b => b.addEventListener("click", () => {
   used = true; finger.classList.remove("show");
   const on = b.getAttribute("aria-pressed") !== "true";
-  b.setAttribute("aria-pressed", on); say(calls[b.dataset.c][+on], b.querySelector("svg").innerHTML);
+  b.setAttribute("aria-pressed", on); say(b.dataset.c, +on, b.querySelector("svg").innerHTML);
 }));
 show("right");
 
@@ -207,7 +265,7 @@ if (!calm) {
 }
 
 /* Three moments from the test drives */
-const moments = tr([
+const moments = () => tr([
   ["Jede 7 km/h, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí stopku", "Zastavuje, zbývá 2,3 m", "Auto dojíždí ke stopce"],
   ["Stojí, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí semafory a dvě auta", "Drží auto na červenou", "Auto stojí na brzdě"],
   ["Stojí, za 140 m odbočuje vpravo", "Dostává pokyn jet po silnici", "Vidí člověka na silnici", "Nouzová brzda, člověk je 9 m daleko", "Auto stojí na brzdě"]
@@ -217,11 +275,15 @@ const moments = tr([
   ["Standing still, turning right in 140 m", "Told to follow the road", "Sees a person on the road", "Emergency brake, the person is 9 m away", "The car stands on the brake"]
 ]);
 const tabs = [...$("moments").children], views = [...$("drive").children], lines = [...$("flow").querySelectorAll("em")];
+let moment = -1;
+const tell = () => lines.forEach((l, k) => l.textContent = moments()[moment][k]);
 tabs.forEach((b, i) => b.addEventListener("click", () => {
+  moment = i;
   tabs.forEach((t, k) => t.setAttribute("aria-pressed", k === i));
   views.forEach((v, k) => v.hidden = k !== i);
-  lines.forEach((l, k) => l.textContent = moments[i][k]);
+  tell();
 }));
+reword.push(() => { if (moment >= 0) tell(); });
 
 /* Darts: a game of 501, finished on a double */
 {
@@ -242,16 +304,19 @@ tabs.forEach((b, i) => b.addEventListener("click", () => {
   fields.b25 = add("circle", { r: 15.9, fill: "#1c9a58", stroke: "#8b93a3", "stroke-width": .7 });
   fields.D25 = add("circle", { r: 6.35, fill: "#e0304f", stroke: "#8b93a3", "stroke-width": .7 });
   const stuck = add("g", {});
+  const miss = () => tr("Mimo", "Miss");
   const read = (x, y) => {
     const r = Math.hypot(x, y), n = order[Math.round((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360 / 18) % 20];
     if (r <= 6.35) return [50, "Bull", true, "D25"];
     if (r <= 15.9) return [25, "25", false, "b25"];
-    if (r > 170) return [0, tr("Mimo", "Miss")];
+    if (r > 170) return [0, miss()];
     if (r >= 162) return [2 * n, "D" + n, true, "D" + n];
     if (r >= 99 && r <= 107) return [3 * n, "T" + n, false, "T" + n];
     return [n, "" + n, false, (r < 99 ? "a" : "b") + n];
   };
-  let left = 501, before = 501, darts = 0, total = 0, over = false;
+  let left = 501, before = 501, darts = 0, total = 0, over = false, message = () => "";
+  const speak = f => { message = f; note.textContent = f(); };
+  reword.push(() => { note.textContent = message(); slots.forEach(s => { if (/^Mi(mo|ss)$/.test(s.textContent)) s.textContent = miss(); }); });
   const hint = () => left === 50 ? tr("Trefte střed a máte vyhráno.", "Hit the bull to win.")
     : left <= 40 && left % 2 === 0 ? tr(`Trefte double ${left / 2} a máte vyhráno. Je to úzký pruh na okraji.`, `Hit double ${left / 2} to win, the thin ring at the edge.`) : "";
   const clear = () => { stuck.replaceChildren(); slots.forEach(s => { s.textContent = ""; s.className = ""; }); darts = 0; before = left; };
@@ -265,9 +330,9 @@ tabs.forEach((b, i) => b.addEventListener("click", () => {
     if (field) { const f = fields[field]; f.classList.remove("hit"); f.getBoundingClientRect(); f.classList.add("hit"); }
     slots[darts].textContent = name; slots[darts].className = "f"; darts++; total++;
     const next = left - pts;
-    if (next === 0 && double) { left = 0; over = true; note.textContent = tr(`Vyhráli jste, celkem na ${total} šipek.`, `You win with ${total} darts.`); }
-    else if (next < 2) { left = before; darts = 3; note.textContent = tr(`Přehozeno, vracíte se na ${left}. Hra musí skončit doublem přesně na nule.`, `Bust, back to ${left}. You have to finish on zero with a double.`); }
-    else { left = next; note.textContent = (darts === 3 ? tr(`Za tři šipky ${before - left}. `, `${before - left} with three darts. `) : "") + hint(); }
+    if (next === 0 && double) { left = 0; over = true; speak(() => tr(`Vyhráli jste, celkem na ${total} šipek.`, `You win with ${total} darts.`)); }
+    else if (next < 2) { left = before; darts = 3; speak(() => tr(`Přehozeno, vracíte se na ${left}. Hra musí skončit doublem přesně na nule.`, `Bust, back to ${left}. You have to finish on zero with a double.`)); }
+    else { left = next; speak(() => (darts === 3 ? tr(`Za tři šipky ${before - left}. `, `${before - left} with three darts. `) : "") + hint()); }
     rest.textContent = left;
   };
   board.addEventListener("click", ev => { const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(board.getScreenCTM().inverse()); hit(p.x, p.y); });
@@ -301,7 +366,18 @@ const reels = [...document.querySelectorAll(".poster")].map(frame => {
   reel.addEventListener("error", () => { if (reel.src && !reel.src.endsWith("quiet.mp4")) { reel.src = reel.dataset.src + ".mp4"; roll(); } });
   reel.addEventListener("playing", () => { frame.classList.add("on", "run"); hold.hidden = false; });
   reel.addEventListener("pause", () => frame.classList.remove("run"));
-  hold.addEventListener("click", () => { held = !held; hold.textContent = held ? tr("Pokračovat", "Resume") : tr("Pozastavit", "Pause"); roll(); });
+  const name = () => hold.textContent = held ? tr("Pokračovat", "Resume") : tr("Pozastavit", "Pause");
+  hold.addEventListener("click", () => { held = !held; name(); roll(); });
+  reword.push(() => {
+    name();
+    if (!reel.src || reel.src.includes(reel.dataset.src)) return;
+    // The film has words in it too, so the other one goes on from the same moment
+    const at = reel.currentTime;
+    frame.classList.remove("on");
+    reel.addEventListener("loadedmetadata", () => reel.currentTime = at, { once: true });
+    reel.src = reel.dataset.src + format;
+    roll();
+  });
   if (!calm && !navigator.connection?.saveData) {
     new IntersectionObserver(([e], watch) => { if (e.isIntersecting) { load(); watch.disconnect(); } }, { rootMargin: "700px" }).observe(frame);
     new IntersectionObserver(([e]) => { near = e.isIntersecting; roll(); }, { threshold: .3 }).observe(frame);

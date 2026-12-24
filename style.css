@@ -264,4 +264,5 @@ h1{font-size:clamp(48px,16.500vw,112px)}
 .about li{grid-template-columns:minmax(0,1fr)}.about li>b,.about li>span,.about li>p{grid-column:1}.about time{grid-row:auto}
 }
 @media(max-width:360px){.name{font-size:16px}header{padding-left:16px;gap:6px}header .btn{padding-inline:14px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
