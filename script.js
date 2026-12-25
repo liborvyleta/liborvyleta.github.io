@@ -92,6 +92,8 @@ const sizes = new ResizeObserver(all => all.forEach(({ target: cv, contentRect: 
   clearTimeout(cv.wait);
   if (w && h) cv.turn ? cv.wait = setTimeout(spray, 150, cv, w, h) : spray(cv, w, h);
 }));
+/* A busy browser reports several changes at once, only the last one is true now */
+const seenNow = all => all.at(-1).isIntersecting;
 const nearby = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { nearby.unobserve(e.target); sizes.observe(e.target); } }), { rootMargin: "600px" });
 document.querySelectorAll(".spray").forEach(cv => nearby.observe(cv));
 
@@ -158,8 +160,8 @@ if ($("robot")) {
   const canvas = $("robot"), asks = [...$("asks").children], pressed = i => asks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   let bot, wish = -1;
   asks.forEach((b, i) => b.addEventListener("click", () => { if (bot) bot.ask(i, true); else { wish = i; pressed(i); } }));
-  new IntersectionObserver(async ([e], watch) => {
-    if (!e.isIntersecting) return;
+  new IntersectionObserver(async (all, watch) => {
+    if (!seenNow(all)) return;
     watch.disconnect();
     try {
       const { start } = await import(new URL(canvas.dataset.src, document.baseURI));
@@ -268,7 +270,7 @@ if (!calm) {
     else touch(b.left - p.left + b.width * along, b.top - p.top + b.height * (name === "top" ? .42 : .58));
     requestAnimationFrame(demo);
   };
-  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !used) requestAnimationFrame(demo); }, { threshold: .5 }).observe(area);
+  new IntersectionObserver(all => { const was = seen; seen = seenNow(all); if (seen && !was && !used) requestAnimationFrame(demo); }, { threshold: .5 }).observe(area);
 }
 }
 
@@ -360,9 +362,11 @@ if ($("board")) {
 if ($("row")) {
   const row = $("row"), line = [...row.children], rest = $("rest-row");
   const step = () => line[1].offsetLeft - line[0].offsetLeft, at = () => Math.round(row.scrollLeft / step());
+  // Called again with every scroll. The longer time is for a browser that leaves a slide out, the row must not wait for it.
+  const rested = ms => { clearTimeout(quiet); quiet = setTimeout(settle, ms); };
   const lay = () => line.forEach((c, i) => c.style.order = i);
   let held = calm, near = false, down = false, quiet, timer, until = 0, goal = null;
-  const slide = i => { goal = clamp(i, 0, Math.floor((row.scrollWidth - row.clientWidth) / step() + .01)); row.scrollTo({ left: goal * step(), behavior: calm ? "auto" : "smooth" }); };
+  const slide = i => { goal = clamp(i, 0, Math.floor((row.scrollWidth - row.clientWidth) / step() + .01)); row.scrollTo({ left: goal * step(), behavior: calm ? "auto" : "smooth" }); rested(1200); };
   const settle = () => {
     if (down) return;
     const s = step(), k = at() - 1, left = row.scrollLeft - k * s;
@@ -383,14 +387,14 @@ if ($("row")) {
   rest.addEventListener("click", () => { held = !held; name(); plan(300); });
   $("back").addEventListener("click", () => { busy(5000); slide((goal ?? at()) - 1); });
   $("next").addEventListener("click", () => { busy(5000); slide((goal ?? at()) + 1); });
-  row.addEventListener("scroll", () => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }, { passive: true });
+  row.addEventListener("scroll", () => rested(140), { passive: true });
   row.addEventListener("wheel", ev => { if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) busy(3000); }, { passive: true });
   row.addEventListener("touchstart", () => down = true, { passive: true });
-  for (const kind of ["touchend", "touchcancel"]) row.addEventListener(kind, ev => { down = ev.touches.length > 0; busy(3000); clearTimeout(quiet); quiet = setTimeout(settle, 140); }, { passive: true });
+  for (const kind of ["touchend", "touchcancel"]) row.addEventListener(kind, ev => { down = ev.touches.length > 0; busy(3000); rested(140); }, { passive: true });
   row.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse" && (ev.movementX || ev.movementY)) busy(1500); });
   document.addEventListener("visibilitychange", () => plan(1500));
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; plan(1500); }, { threshold: .3 }).observe(row);
-  new ResizeObserver(() => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }).observe(row);
+  new IntersectionObserver(all => { near = seenNow(all); plan(1500); }, { threshold: .3 }).observe(row);
+  new ResizeObserver(() => rested(140)).observe(row);
   reword.push(name);
 }
 
@@ -429,8 +433,8 @@ const reels = [...document.querySelectorAll(".poster")].map(frame => {
     roll();
   });
   if (!calm && !navigator.connection?.saveData) {
-    new IntersectionObserver(([e], watch) => { if (e.isIntersecting) { load(); watch.disconnect(); } }, { rootMargin: "700px" }).observe(frame);
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; roll(); }, { threshold: .3 }).observe(frame);
+    new IntersectionObserver((all, watch) => { if (seenNow(all)) { load(); watch.disconnect(); } }, { rootMargin: "700px" }).observe(frame);
+    new IntersectionObserver(all => { near = seenNow(all); roll(); }, { threshold: .3 }).observe(frame);
   }
   return roll;
 });
