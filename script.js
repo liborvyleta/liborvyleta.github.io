@@ -109,10 +109,13 @@ document.addEventListener("click", ev => {
 });
 if (location.hash) addEventListener("load", () => setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 100));
 
-/* In full screen, Safari on the Mac can draw its tab strip over the top of the page. The menu stays below it. */
+/* In full screen, Safari on the Mac can draw its tab strip over the page once it scrolls. The menu moves below it then. */
 if (/^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints) {
-  const fit = () => document.documentElement.classList.toggle("low", outerWidth >= screen.width && outerHeight >= screen.availHeight);
+  const root = document.documentElement.classList;
+  const fit = () => root.toggle("low", outerWidth >= screen.width && outerHeight >= screen.availHeight);
+  const move = () => root.toggle("moved", scrollY > 2);
   fit(); addEventListener("resize", fit);
+  move(); addEventListener("scroll", move, { passive: true });
 }
 
 /* The arrow drives the route once and draws it on the way. The path has pathLength 1.
