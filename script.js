@@ -40,7 +40,7 @@ const tr = (a, b) => cs ? a : b;
   });
   const swap = to => {
     // What is at the top of the screen stays there, although the texts differ in length
-    const mark = scrollY > 0 && [...document.querySelectorAll("main h2, main h3, main p, main dt, main figure, main .poster, .pad, footer")].find(e => e.getBoundingClientRect().bottom > 90);
+    const mark = scrollY > 0 && [...document.querySelectorAll("main h1, main h2, main h3, main p, main dt, main figure, main .poster, .pad, footer")].find(e => e.getBoundingClientRect().bottom > 90);
     const y = mark && mark.getBoundingClientRect().top, side = to.hreflang === first ? 2 : 3, href = to.href;
     for (const word of words) word[1][0] === "@" ? word[0].setAttribute(word[1].slice(1), word[side]) : word[0][word[1]] = word[side];
     cs = page.lang === "cs";
@@ -95,10 +95,11 @@ const sizes = new ResizeObserver(all => all.forEach(({ target: cv, contentRect: 
 const nearby = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { nearby.unobserve(e.target); sizes.observe(e.target); } }), { rootMargin: "600px" });
 document.querySelectorAll(".spray").forEach(cv => nearby.observe(cv));
 
-/* Links inside the page only scroll, the address stays clean */
+/* Links inside the page only scroll, the address stays clean. Projects have their own pages, so a link to one opens it. */
 const jump = id => {
   const el = id && $(id);
   if (!el) return scrollTo({ top: 0 });
+  if (el.matches("a")) return void (location.href = el.href);
   el.scrollIntoView();
   el.tabIndex = -1; el.focus({ preventScroll: true });
 };
@@ -107,7 +108,9 @@ document.addEventListener("click", ev => {
   const a = ev.target.closest('a[href^="#"], #home-link');
   if (a) { ev.preventDefault(); jump(a.hash.slice(1)); }
 });
-if (location.hash) addEventListener("load", () => setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 100));
+const old = location.hash && $(location.hash.slice(1));
+if (old && old.matches(".proj")) location.replace(old.href);
+else if (location.hash) addEventListener("load", () => setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 100));
 
 /* In full screen, Safari on the Mac can draw its tab strip over the page once it scrolls. The menu moves below it then. */
 if (/^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints) {
@@ -120,7 +123,7 @@ if (/^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints) {
 
 /* The arrow drives the route once and draws it on the way. The path has pathLength 1.
    Its points are worked out here, asking the browser for them is slow on phones. */
-if (!calm) {
+if (!calm && $("route")) {
   const route = $("route"), arrow = $("car-arrow"), time = 3800, n = 240;
   const [x, y, ...c] = route.getAttribute("d").match(/-?\d+/g).map(Number), raw = [[x, y, 0]], points = [];
   for (let i = 0; i < c.length; i += 6) {
@@ -151,7 +154,7 @@ if (!calm) {
 }
 
 /* The robot passes what you ask for. Its 3D model loads only when someone comes near. */
-{
+if ($("robot")) {
   const canvas = $("robot"), asks = [...$("asks").children], pressed = i => asks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   let bot, wish = -1;
   asks.forEach((b, i) => b.addEventListener("click", () => { if (bot) bot.ask(i, true); else { wish = i; pressed(i); } }));
@@ -167,6 +170,7 @@ if (!calm) {
 }
 
 /* The trackpad */
+if ($("pad")) {
 const pad = $("pad"), area = pad.querySelector(".area"), finger = $("finger"), seg = $("seg"), hudText = $("hud-t"), hudIcon = $("hud-i");
 const edges = Object.fromEntries([...pad.querySelectorAll(".edge")].map(e => [e.dataset.e, e]));
 const level = { right: 9, left: 13, top: 4 };
@@ -266,8 +270,10 @@ if (!calm) {
   };
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !used) requestAnimationFrame(demo); }, { threshold: .5 }).observe(area);
 }
+}
 
 /* Three moments from the test drives */
+if ($("moments")) {
 const moments = () => tr([
   ["Jede 7 km/h, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí stopku", "Zastavuje, zbývá 2,3 m", "Auto dojíždí ke stopce"],
   ["Stojí, za 10 m odbočuje vlevo", "Dostává pokyn odbočit vlevo", "Vidí semafory a dvě auta", "Drží auto na červenou", "Auto stojí na brzdě"],
@@ -287,9 +293,10 @@ tabs.forEach((b, i) => b.addEventListener("click", () => {
   tell();
 }));
 reword.push(() => { if (moment >= 0) tell(); });
+}
 
 /* Darts: a game of 501, finished on a double */
-{
+if ($("board")) {
   const NS = "http://www.w3.org/2000/svg", board = $("board"), rest = $("rest"), slots = [...$("turn").children], note = $("note");
   const order = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
   const add = (tag, at, into = board) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return into.appendChild(e); };
@@ -345,6 +352,46 @@ reword.push(() => { if (moment >= 0) tell(); });
     const a = order.indexOf(aim[1] || 20) * 18 * Math.PI / 180, off = () => (Math.random() + Math.random() + Math.random() - 1.5) * 26;
     hit(aim[0] * Math.sin(a) + off(), -aim[0] * Math.cos(a) + off());
   });
+}
+
+/* The row of projects goes round by itself, one card at a time, and never comes to an end: the cards that have left
+   the screen join the other side. One card always waits on the left, so the row can go both ways.
+   Only the visual order changes, the page itself keeps the cards in place. */
+if ($("row")) {
+  const row = $("row"), line = [...row.children], rest = $("rest-row");
+  const step = () => line[1].offsetLeft - line[0].offsetLeft, at = () => Math.round(row.scrollLeft / step());
+  const lay = () => line.forEach((c, i) => c.style.order = i);
+  let held = calm, near = false, down = false, quiet, timer, until = 0, goal = null;
+  const slide = i => { goal = clamp(i, 0, Math.floor((row.scrollWidth - row.clientWidth) / step() + .01)); row.scrollTo({ left: goal * step(), behavior: calm ? "auto" : "smooth" }); };
+  const settle = () => {
+    if (down) return;
+    const s = step(), k = at() - 1, left = row.scrollLeft - k * s;
+    goal = null;
+    if (k) { if (k > 0) line.push(...line.splice(0, k)); else line.unshift(...line.splice(k)); lay(); row.scrollTo({ left, behavior: "instant" }); }
+    if (Math.abs(row.scrollLeft - s) > 2) slide(1);
+  };
+  const plan = ms => { clearTimeout(timer); if (!held && near && !document.hidden) timer = setTimeout(go, ms); };
+  const go = () => {
+    // Someone is choosing a card just now
+    if (down || goal !== null || performance.now() < until || row.querySelector(":focus-visible")) return plan(600);
+    slide(2); plan(3400);
+  };
+  const busy = ms => until = performance.now() + ms;
+  const name = () => { rest.setAttribute("aria-label", held ? tr("Spustit posouvání", "Start moving") : tr("Zastavit posouvání", "Stop moving")); rest.querySelector("path").setAttribute("d", held ? "M4.500 2.500v11l9-5.500Z" : "M3.500 2.500h3v11h-3ZM9.500 2.500h3v11h-3Z"); };
+  line.unshift(line.pop()); lay(); row.scrollTo({ left: step(), behavior: "instant" });
+  $("steer").hidden = false; rest.hidden = calm;
+  rest.addEventListener("click", () => { held = !held; name(); plan(300); });
+  $("back").addEventListener("click", () => { busy(5000); slide((goal ?? at()) - 1); });
+  $("next").addEventListener("click", () => { busy(5000); slide((goal ?? at()) + 1); });
+  row.addEventListener("scroll", () => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }, { passive: true });
+  row.addEventListener("wheel", ev => { if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) busy(3000); }, { passive: true });
+  row.addEventListener("touchstart", () => down = true, { passive: true });
+  for (const kind of ["touchend", "touchcancel"]) row.addEventListener(kind, ev => { down = ev.touches.length > 0; busy(3000); clearTimeout(quiet); quiet = setTimeout(settle, 140); }, { passive: true });
+  row.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse" && (ev.movementX || ev.movementY)) busy(1500); });
+  document.addEventListener("visibilitychange", () => plan(1500));
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; plan(1500); }, { threshold: .3 }).observe(row);
+  new ResizeObserver(() => { clearTimeout(quiet); quiet = setTimeout(settle, 140); }).observe(row);
+  reword.push(name);
 }
 
 /* Films open over the page */
